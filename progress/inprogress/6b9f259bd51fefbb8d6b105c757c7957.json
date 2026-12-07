@@ -6,9 +6,9 @@
   "format": "pdf",
   "stage": "rendering",
   "status": "in_progress",
-  "message": "Rendering page 80 of 386",
-  "percent": 24,
-  "current_page": 80,
+  "message": "Rendering page 100 of 386",
+  "percent": 27,
+  "current_page": 100,
   "total_pages": 386,
-  "updated_at": "2026-12-07T18:18:56.618464+00:00"
+  "updated_at": "2026-12-07T18:19:07.601304+00:00"
 }
