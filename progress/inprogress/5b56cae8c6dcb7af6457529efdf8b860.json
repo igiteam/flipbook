@@ -1,14 +1,14 @@
 {
   "id": "5b56cae8c6dcb7af6457529efdf8b860",
-  "title": "Barthes_Roland_Mythologies_EN_1972-split.pdf",
-  "display_title": "Barthes_Roland_Mythologies_EN_1972-split.pdf",
+  "title": "Barthes_Roland_Mythologies_EN_1972_split",
+  "display_title": "Barthes Roland Mythologies EN 1972-split",
   "source_url": "https://archive.org/download/BarthesRolandMythologiesEN1972_201901/Barthes_Roland_Mythologies_EN_1972-split.pdf",
-  "format": "auto",
-  "stage": "queued",
+  "format": "pdf",
+  "stage": "rendering",
   "status": "in_progress",
-  "message": "Queued \u2014 preparing runner environment...",
-  "percent": 2,
-  "current_page": 0,
-  "total_pages": 0,
-  "updated_at": "2026-12-07T18:40:43.941942+00:00"
+  "message": "Rendering page 10 of 166",
+  "percent": 15,
+  "current_page": 10,
+  "total_pages": 166,
+  "updated_at": "2026-12-07T18:41:09.587428+00:00"
 }
