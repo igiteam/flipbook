@@ -1,18 +1,4 @@
 {
-  "5b56cae8c6dcb7af6457529efdf8b860": {
-    "id": "5b56cae8c6dcb7af6457529efdf8b860",
-    "title": "Barthes_Roland_Mythologies_EN_1972_split",
-    "display_title": "Barthes Roland Mythologies EN 1972-split",
-    "source_url": "https://archive.org/download/BarthesRolandMythologiesEN1972_201901/Barthes_Roland_Mythologies_EN_1972-split.pdf",
-    "format": "pdf",
-    "stage": "assets",
-    "status": "in_progress",
-    "message": "Saving cover, favicon, OG image, and HTML for 166 pages...",
-    "percent": 75,
-    "current_page": 166,
-    "total_pages": 166,
-    "updated_at": "2026-12-07T18:41:20.159813+00:00"
-  },
   "057f0ed9ad982f528b13e3bbc804eb61": {
     "id": "057f0ed9ad982f528b13e3bbc804eb61",
     "title": "Christopher_Kenworthy_2011_Master_Shots_Vol_2_Shooting_Great_Dialogue_Scenes",
@@ -34,6 +20,28 @@
     "html_url": "https://html.macosxjs.com/?https%3A%2F%2Fraw.githubusercontent.com%2Figiteam%2Fflipbook%2Frefs%2Fheads%2Fmain%2Fraw_flipbooks%2FChristopher_Kenworthy_2011_Master_Shots_Vol_2_Shooting_Great_Dialogue_Scenes%2FChristopher_Kenworthy_2011_Master_Shots_Vol_2_Shooting_Great_Dialogue_Scenes_flipbook.html",
     "raw_html_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/raw_flipbooks/Christopher_Kenworthy_2011_Master_Shots_Vol_2_Shooting_Great_Dialogue_Scenes/Christopher_Kenworthy_2011_Master_Shots_Vol_2_Shooting_Great_Dialogue_Scenes_flipbook.html",
     "raw_dir": "raw_flipbooks/Christopher_Kenworthy_2011_Master_Shots_Vol_2_Shooting_Great_Dialogue_Scenes"
+  },
+  "5b56cae8c6dcb7af6457529efdf8b860": {
+    "id": "5b56cae8c6dcb7af6457529efdf8b860",
+    "title": "Barthes_Roland_Mythologies_EN_1972_split",
+    "display_title": "Barthes Roland Mythologies EN 1972-split",
+    "source_url": "https://archive.org/download/BarthesRolandMythologiesEN1972_201901/Barthes_Roland_Mythologies_EN_1972-split.pdf",
+    "format": "pdf",
+    "stage": "completed",
+    "status": "completed",
+    "message": "Completed 166 pages (32.97 MB ZIP)",
+    "percent": 100,
+    "current_page": 166,
+    "total_pages": 166,
+    "updated_at": "2026-12-07T18:41:26.513396+00:00",
+    "zip_size_mb": 32.97,
+    "release_tag": "flipbook-barthes-roland-mythologies-en-1972-split-5b56cae8c6",
+    "zip_url": "https://github.com/igiteam/flipbook/releases/download/flipbook-barthes-roland-mythologies-en-1972-split-5b56cae8c6/flipbook_5b56cae8c6dcb7af6457529efdf8b860.zip",
+    "cover_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/flipbookfavs/5b56cae8c6dcb7af6457529efdf8b860_cover.png",
+    "og_image_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/flipbookfavs/5b56cae8c6dcb7af6457529efdf8b860_og.png",
+    "html_url": "https://html.macosxjs.com/?https%3A%2F%2Fraw.githubusercontent.com%2Figiteam%2Fflipbook%2Frefs%2Fheads%2Fmain%2Fraw_flipbooks%2FBarthes_Roland_Mythologies_EN_1972_split%2FBarthes_Roland_Mythologies_EN_1972_split_flipbook.html",
+    "raw_html_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/raw_flipbooks/Barthes_Roland_Mythologies_EN_1972_split/Barthes_Roland_Mythologies_EN_1972_split_flipbook.html",
+    "raw_dir": "raw_flipbooks/Barthes_Roland_Mythologies_EN_1972_split"
   },
   "6b9f259bd51fefbb8d6b105c757c7957": {
     "id": "6b9f259bd51fefbb8d6b105c757c7957",
