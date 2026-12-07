@@ -5,13 +5,14 @@
     "display_title": "Christopher Kenworthy - [2011] - Master Shots. Vol.2. Shooting Great Dialogue Scenes",
     "source_url": "https://archive.org/download/princip-toneta-mebel-iz-gnutoy-drevesiny-i-stalnyh-trubok-nyurnberg-1991/Christopher%20Kenworthy%20-%20%5B2011%5D%20-%20Master%20Shots.%20Vol.2.%20Shooting%20Great%20Dialogue%20Scenes.pdf",
     "format": "pdf",
-    "stage": "rendering",
+    "stage": "packaging",
     "status": "in_progress",
-    "message": "Rendering page 130 of 183",
-    "percent": 54,
-    "current_page": 130,
+    "message": "Packaging flipbook ZIP archive...",
+    "percent": 82,
+    "current_page": 183,
     "total_pages": 183,
-    "updated_at": "2026-12-07T18:26:39.875568+00:00"
+    "updated_at": "2026-12-07T18:26:45.713732+00:00",
+    "raw_dir": "raw_flipbooks/Christopher_Kenworthy_2011_Master_Shots_Vol_2_Shooting_Great_Dialogue_Scenes"
   },
   "6b9f259bd51fefbb8d6b105c757c7957": {
     "id": "6b9f259bd51fefbb8d6b105c757c7957",
