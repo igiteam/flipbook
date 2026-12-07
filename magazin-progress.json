@@ -7,10 +7,10 @@
     "format": "pdf",
     "stage": "rendering",
     "status": "in_progress",
-    "message": "Rendering page 120 of 386",
-    "percent": 30,
-    "current_page": 120,
+    "message": "Rendering page 130 of 386",
+    "percent": 32,
+    "current_page": 130,
     "total_pages": 386,
-    "updated_at": "2026-12-07T18:19:17.916240+00:00"
+    "updated_at": "2026-12-07T18:19:22.299408+00:00"
   }
 }
