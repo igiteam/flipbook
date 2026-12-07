@@ -5,12 +5,13 @@
     "display_title": "Steven D. Katz - [1991] - Film directing shot by shot",
     "source_url": "https://dn790002.ca.archive.org/0/items/steven-d.-katz-1991-film-directing-shot-by-shot/Steven%20D.%20Katz%20-%20%5B1991%5D%20-%20Film%20directing%20shot%20by%20shot.pdf",
     "format": "pdf",
-    "stage": "rendering",
+    "stage": "packaging",
     "status": "in_progress",
-    "message": "Rendering page 370 of 386",
-    "percent": 69,
-    "current_page": 370,
+    "message": "Packaging flipbook ZIP archive...",
+    "percent": 82,
+    "current_page": 386,
     "total_pages": 386,
-    "updated_at": "2026-12-07T18:21:34.794409+00:00"
+    "updated_at": "2026-12-07T18:21:44.157369+00:00",
+    "raw_dir": "raw_flipbooks/Steven_D_Katz_1991_Film_directing_shot_by_shot"
   }
 }
