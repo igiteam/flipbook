@@ -5,13 +5,13 @@
     "display_title": "Barthes Roland Mythologies EN 1972-split",
     "source_url": "https://archive.org/download/BarthesRolandMythologiesEN1972_201901/Barthes_Roland_Mythologies_EN_1972-split.pdf",
     "format": "pdf",
-    "stage": "rendering",
+    "stage": "assets",
     "status": "in_progress",
-    "message": "Rendering page 90 of 166",
-    "percent": 44,
-    "current_page": 90,
+    "message": "Saving cover, favicon, OG image, and HTML for 166 pages...",
+    "percent": 75,
+    "current_page": 166,
     "total_pages": 166,
-    "updated_at": "2026-12-07T18:41:14.935629+00:00"
+    "updated_at": "2026-12-07T18:41:20.159813+00:00"
   },
   "057f0ed9ad982f528b13e3bbc804eb61": {
     "id": "057f0ed9ad982f528b13e3bbc804eb61",
