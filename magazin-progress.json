@@ -1,24 +1,16 @@
 {
-  "bee89f8fed4716ba10a68c09f5955dca": {
-    "id": "bee89f8fed4716ba10a68c09f5955dca",
-    "title": "Computer_Shopper_Jul_89_Vol_9_No_7_Atari_Articles_text",
-    "display_title": "Computer Shopper Jul 89 Vol 9 No 7 Atari Articles text",
-    "source_url": "https://archive.org/download/computer-shopper-jul-89-vol-9-no-7-atari-articles/Computer_Shopper_Jul_89_Vol_9_No_7_Atari_Articles_text.pdf",
+  "6b9f259bd51fefbb8d6b105c757c7957": {
+    "id": "6b9f259bd51fefbb8d6b105c757c7957",
+    "title": "Steven D. Katz - [1991] - Film directing shot by shot.pdf",
+    "display_title": "Steven D. Katz - [1991] - Film directing shot by shot.pdf",
+    "source_url": "https://dn790002.ca.archive.org/0/items/steven-d.-katz-1991-film-directing-shot-by-shot/Steven%20D.%20Katz%20-%20%5B1991%5D%20-%20Film%20directing%20shot%20by%20shot.pdf",
     "format": "pdf",
-    "stage": "completed",
-    "status": "completed",
-    "message": "Completed 14 pages (34.4 MB ZIP)",
-    "percent": 100,
-    "current_page": 14,
-    "total_pages": 14,
-    "updated_at": "2026-12-02T12:12:58.632199+00:00",
-    "zip_size_mb": 34.4,
-    "release_tag": "flipbook-computer-shopper-jul-89-vol-9-no-7-atari-articles-text-bee89f8fed",
-    "zip_url": "https://github.com/igiteam/flipbook/releases/download/flipbook-computer-shopper-jul-89-vol-9-no-7-atari-articles-text-bee89f8fed/flipbook_bee89f8fed4716ba10a68c09f5955dca.zip",
-    "cover_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/flipbookfavs/bee89f8fed4716ba10a68c09f5955dca_cover.png",
-    "og_image_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/flipbookfavs/bee89f8fed4716ba10a68c09f5955dca_og.png",
-    "html_url": "https://html.macosxjs.com/?https%3A%2F%2Fraw.githubusercontent.com%2Figiteam%2Fflipbook%2Frefs%2Fheads%2Fmain%2Fraw_flipbooks%2FComputer_Shopper_Jul_89_Vol_9_No_7_Atari_Articles_text%2FComputer_Shopper_Jul_89_Vol_9_No_7_Atari_Articles_text_flipbook.html",
-    "raw_html_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/raw_flipbooks/Computer_Shopper_Jul_89_Vol_9_No_7_Atari_Articles_text/Computer_Shopper_Jul_89_Vol_9_No_7_Atari_Articles_text_flipbook.html",
-    "raw_dir": "raw_flipbooks/Computer_Shopper_Jul_89_Vol_9_No_7_Atari_Articles_text"
+    "stage": "queued",
+    "status": "in_progress",
+    "message": "Queued \u2014 preparing runner environment...",
+    "percent": 2,
+    "current_page": 0,
+    "total_pages": 0,
+    "updated_at": "2026-12-07T18:17:40.934124+00:00"
   }
 }
