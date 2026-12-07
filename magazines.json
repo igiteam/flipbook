@@ -1,6 +1,23 @@
 {
   "success": true,
   "history": [
-   
+    {
+      "id": "6b9f259bd51fefbb8d6b105c757c7957",
+      "title": "Steven_D_Katz_1991_Film_directing_shot_by_shot",
+      "format": "pdf",
+      "page_count": 386,
+      "created_at": "2026-12-07T18:22:10.327659+00:00",
+      "timestamp": 1796667730,
+      "html_url": "https://html.macosxjs.com/?https%3A%2F%2Fraw.githubusercontent.com%2Figiteam%2Fflipbook%2Frefs%2Fheads%2Fmain%2Fraw_flipbooks%2FSteven_D_Katz_1991_Film_directing_shot_by_shot%2FSteven_D_Katz_1991_Film_directing_shot_by_shot_flipbook.html",
+      "raw_html_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/raw_flipbooks/Steven_D_Katz_1991_Film_directing_shot_by_shot/Steven_D_Katz_1991_Film_directing_shot_by_shot_flipbook.html",
+      "zip_url": "https://github.com/igiteam/flipbook/releases/download/flipbook-steven-d-katz-1991-film-directing-shot-by-shot-6b9f259bd5/flipbook_6b9f259bd51fefbb8d6b105c757c7957.zip",
+      "cover_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/flipbookfavs/6b9f259bd51fefbb8d6b105c757c7957_cover.png",
+      "og_image_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/flipbookfavs/6b9f259bd51fefbb8d6b105c757c7957_og.png",
+      "release_tag": "flipbook-steven-d-katz-1991-film-directing-shot-by-shot-6b9f259bd5",
+      "source": "url",
+      "source_url": "https://dn790002.ca.archive.org/0/items/steven-d.-katz-1991-film-directing-shot-by-shot/Steven%20D.%20Katz%20-%20%5B1991%5D%20-%20Film%20directing%20shot%20by%20shot.pdf",
+      "original_name": "Steven D. Katz - [1991] - Film directing shot by shot",
+      "display_title": "Steven D. Katz - [1991] - Film directing shot by shot"
+    }
   ]
 }
