@@ -1,4 +1,18 @@
 {
+  "5b56cae8c6dcb7af6457529efdf8b860": {
+    "id": "5b56cae8c6dcb7af6457529efdf8b860",
+    "title": "Barthes_Roland_Mythologies_EN_1972-split.pdf",
+    "display_title": "Barthes_Roland_Mythologies_EN_1972-split.pdf",
+    "source_url": "https://archive.org/download/BarthesRolandMythologiesEN1972_201901/Barthes_Roland_Mythologies_EN_1972-split.pdf",
+    "format": "auto",
+    "stage": "queued",
+    "status": "in_progress",
+    "message": "Queued \u2014 preparing runner environment...",
+    "percent": 2,
+    "current_page": 0,
+    "total_pages": 0,
+    "updated_at": "2026-12-07T18:40:43.941942+00:00"
+  },
   "057f0ed9ad982f528b13e3bbc804eb61": {
     "id": "057f0ed9ad982f528b13e3bbc804eb61",
     "title": "Christopher_Kenworthy_2011_Master_Shots_Vol_2_Shooting_Great_Dialogue_Scenes",
