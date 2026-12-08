@@ -704,7 +704,7 @@
 
         async function loadMagazinesFromJson() {
             const shelfDiv = document.getElementById('bigshelf');
-            shelfDiv.innerHTML = '<div class="loading">no flipbooks</div>';
+            shelfDiv.innerHTML = '<div class="loading">📚 No flipbooks</div>';
 
             try {
                 const rawList = await fetchFirstAvailableCatalog();
@@ -713,7 +713,7 @@
                     magazines = [];
                     document.getElementById('searchCount').textContent = '0';
                     document.getElementById('topNoResults').classList.remove('visible');
-                    shelfDiv.innerHTML = '<div class="loading">no flipbooks</div>';
+                    shelfDiv.innerHTML = '<div class="loading">📚 No flipbooks</div>';
                     return;
                 }
 
