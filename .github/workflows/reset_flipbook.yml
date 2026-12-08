@@ -1,0 +1,151 @@
+name: Reset Flipbooks
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_scope:
+        description: 'Which GitHub releases to delete'
+        required: false
+        default: 'flipbook-prefixed'
+        type: choice
+        options:
+          - flipbook-prefixed
+          - all
+      delete_tags:
+        description: 'Also delete matching git tags after deleting releases'
+        required: false
+        default: true
+        type: boolean
+      confirm_reset:
+        description: 'Type RESET to confirm wiping releases, magazines.json, raw_flipbooks, and flipbookfavs'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reset-flipbook-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify confirmation
+        env:
+          CONFIRM_RESET: ${{ inputs.confirm_reset }}
+        run: |
+          if [ "$CONFIRM_RESET" != "RESET" ]; then
+            echo "Confirmation failed: set confirm_reset to RESET to proceed."
+            exit 1
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config core.editor true
+
+      - name: Delete GitHub releases and matching tags
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          RELEASE_SCOPE: ${{ inputs.release_scope || 'flipbook-prefixed' }}
+          DELETE_TAGS: ${{ inputs.delete_tags }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          scope = os.environ.get("RELEASE_SCOPE", "flipbook-prefixed")
+          delete_tags = os.environ.get("DELETE_TAGS", "true").lower() == "true"
+
+          res = subprocess.run(
+              ["gh", "release", "list", "--repo", repo, "--limit", "1000", "--json", "tagName"],
+              capture_output=True,
+              text=True,
+              check=True,
+          )
+          releases = json.loads(res.stdout or "[]")
+          targets = []
+          for rel in releases:
+              tag = (rel.get("tagName") or "").strip()
+              if not tag:
+                  continue
+              if scope == "all" or tag.startswith("flipbook-"):
+                  targets.append(tag)
+
+          print(f"Found {len(targets)} release(s) to delete (scope={scope}).", flush=True)
+          for tag in targets:
+              print(f"Deleting release: {tag}", flush=True)
+              subprocess.run(
+                  ["gh", "release", "delete", tag, "--repo", repo, "--yes"],
+                  check=True,
+              )
+              if delete_tags:
+                  subprocess.run(
+                      ["git", "push", "origin", f":refs/tags/{tag}"],
+                      check=False,
+                  )
+          PY
+
+      - name: Reset magazines.json and delete raw_flipbooks and flipbookfavs
+        env:
+          GIT_EDITOR: "true"
+        run: |
+          python3 - <<'PY'
+          import json
+          import shutil
+          from pathlib import Path
+
+          catalog_path = Path("magazines.json")
+          reset_payload: object = []
+          if catalog_path.exists():
+              raw = catalog_path.read_text(encoding="utf-8").strip()
+              if raw:
+                  try:
+                      parsed = json.loads(raw)
+                      if isinstance(parsed, dict) and isinstance(parsed.get("history"), list):
+                          reset_payload = {"success": True, "history": []}
+                  except Exception:
+                      pass
+
+          catalog_path.write_text(
+              json.dumps(reset_payload, indent=2, ensure_ascii=False) + "\n",
+              encoding="utf-8",
+          )
+
+          for folder_name in ("raw_flipbooks", "flipbookfavs"):
+              folder_path = Path(folder_name)
+              if folder_path.exists():
+                  shutil.rmtree(folder_path)
+                  print(f"Removed {folder_name}/", flush=True)
+          PY
+
+          git add -A magazines.json raw_flipbooks/ flipbookfavs/ 2>/dev/null || true
+          if ! git diff --staged --quiet; then
+            git commit -m "Reset magazines.json and remove raw_flipbooks and flipbookfavs"
+            for _ in 1 2 3; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                git checkout --ours -- magazines.json raw_flipbooks/ flipbookfavs/ 2>/dev/null || true
+                git add -A magazines.json raw_flipbooks/ flipbookfavs/ 2>/dev/null || true
+                git rebase --continue || {
+                  git rebase --abort || true
+                  git reset --soft origin/main
+                  git commit -m "Reset magazines.json and remove raw_flipbooks and flipbookfavs"
+                }
+              fi
+              git push origin main && break || sleep 2
+            done
+          else
+            echo "Nothing to commit after reset."
+          fi
