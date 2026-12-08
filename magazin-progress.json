@@ -1,21 +1,4 @@
 {
-  "ca86544a9e54e965a3816d453bb95a25": {
-    "id": "ca86544a9e54e965a3816d453bb95a25",
-    "title": "The_film_editing_room_handbook_Norman_Hollyn",
-    "display_title": "The film editing room handbook Norman Hollyn",
-    "source_url": "https://archive.org/download/filmschool_202612/The_film_editing_room_handbook-Norman%20Hollyn.pdf",
-    "format": "pdf",
-    "stage": "uploading",
-    "status": "in_progress",
-    "message": "Uploading flipbook_ca86544a9e54e965a3816d453bb95a25.zip (865.74 MB) to GitHub Release...",
-    "percent": 88,
-    "current_page": 307,
-    "total_pages": 307,
-    "updated_at": "2026-12-08T19:10:03.780905+00:00",
-    "zip_size_mb": 865.74,
-    "release_tag": "flipbook-the-film-editing-room-handbook-norman-hollyn-ca86544a9e",
-    "raw_dir": "raw_flipbooks/The_film_editing_room_handbook_Norman_Hollyn"
-  },
   "057f0ed9ad982f528b13e3bbc804eb61": {
     "id": "057f0ed9ad982f528b13e3bbc804eb61",
     "title": "Christopher_Kenworthy_2011_Master_Shots_Vol_2_Shooting_Great_Dialogue_Scenes",
@@ -103,5 +86,27 @@
     "html_url": "https://html.macosxjs.com/?https%3A%2F%2Fraw.githubusercontent.com%2Figiteam%2Fflipbook%2Frefs%2Fheads%2Fmain%2Fraw_flipbooks%2FSteven_D_Katz_1991_Film_directing_shot_by_shot%2FSteven_D_Katz_1991_Film_directing_shot_by_shot_flipbook.html",
     "raw_html_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/raw_flipbooks/Steven_D_Katz_1991_Film_directing_shot_by_shot/Steven_D_Katz_1991_Film_directing_shot_by_shot_flipbook.html",
     "raw_dir": "raw_flipbooks/Steven_D_Katz_1991_Film_directing_shot_by_shot"
+  },
+  "ca86544a9e54e965a3816d453bb95a25": {
+    "id": "ca86544a9e54e965a3816d453bb95a25",
+    "title": "The_film_editing_room_handbook_Norman_Hollyn",
+    "display_title": "The film editing room handbook Norman Hollyn",
+    "source_url": "https://archive.org/download/filmschool_202612/The_film_editing_room_handbook-Norman%20Hollyn.pdf",
+    "format": "pdf",
+    "stage": "completed",
+    "status": "completed",
+    "message": "Completed 307 pages (865.74 MB ZIP)",
+    "percent": 100,
+    "current_page": 307,
+    "total_pages": 307,
+    "updated_at": "2026-12-08T19:10:36.462758+00:00",
+    "zip_size_mb": 865.74,
+    "release_tag": "flipbook-the-film-editing-room-handbook-norman-hollyn-ca86544a9e",
+    "zip_url": "https://github.com/igiteam/flipbook/releases/download/flipbook-the-film-editing-room-handbook-norman-hollyn-ca86544a9e/flipbook_ca86544a9e54e965a3816d453bb95a25.zip",
+    "cover_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/flipbookfavs/ca86544a9e54e965a3816d453bb95a25_cover.png",
+    "og_image_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/flipbookfavs/ca86544a9e54e965a3816d453bb95a25_og.png",
+    "html_url": "https://html.macosxjs.com/?https%3A%2F%2Fraw.githubusercontent.com%2Figiteam%2Fflipbook%2Frefs%2Fheads%2Fmain%2Fraw_flipbooks%2FThe_film_editing_room_handbook_Norman_Hollyn%2FThe_film_editing_room_handbook_Norman_Hollyn_flipbook.html",
+    "raw_html_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/raw_flipbooks/The_film_editing_room_handbook_Norman_Hollyn/The_film_editing_room_handbook_Norman_Hollyn_flipbook.html",
+    "raw_dir": "raw_flipbooks/The_film_editing_room_handbook_Norman_Hollyn"
   }
 }
