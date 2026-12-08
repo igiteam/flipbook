@@ -1,59 +1,6 @@
 {
   "success": true,
   "history": [
-    {
-      "id": "5b56cae8c6dcb7af6457529efdf8b860",
-      "title": "Barthes_Roland_Mythologies_EN_1972_split",
-      "format": "pdf",
-      "page_count": 166,
-      "created_at": "2026-12-07T18:41:26.512997+00:00",
-      "timestamp": 1796668886,
-      "html_url": "https://html.macosxjs.com/?https%3A%2F%2Fraw.githubusercontent.com%2Figiteam%2Fflipbook%2Frefs%2Fheads%2Fmain%2Fraw_flipbooks%2FBarthes_Roland_Mythologies_EN_1972_split%2FBarthes_Roland_Mythologies_EN_1972_split_flipbook.html",
-      "raw_html_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/raw_flipbooks/Barthes_Roland_Mythologies_EN_1972_split/Barthes_Roland_Mythologies_EN_1972_split_flipbook.html",
-      "zip_url": "https://github.com/igiteam/flipbook/releases/download/flipbook-barthes-roland-mythologies-en-1972-split-5b56cae8c6/flipbook_5b56cae8c6dcb7af6457529efdf8b860.zip",
-      "cover_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/flipbookfavs/5b56cae8c6dcb7af6457529efdf8b860_cover.png",
-      "og_image_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/flipbookfavs/5b56cae8c6dcb7af6457529efdf8b860_og.png",
-      "release_tag": "flipbook-barthes-roland-mythologies-en-1972-split-5b56cae8c6",
-      "source": "url",
-      "source_url": "https://archive.org/download/BarthesRolandMythologiesEN1972_201901/Barthes_Roland_Mythologies_EN_1972-split.pdf",
-      "original_name": "Barthes Roland Mythologies EN 1972-split",
-      "display_title": "Barthes Roland Mythologies EN 1972-split"
-    },
-    {
-      "id": "057f0ed9ad982f528b13e3bbc804eb61",
-      "title": "Christopher_Kenworthy_2011_Master_Shots_Vol_2_Shooting_Great_Dialogue_Scenes",
-      "format": "pdf",
-      "page_count": 183,
-      "created_at": "2026-12-07T18:26:53.005506+00:00",
-      "timestamp": 1796668013,
-      "html_url": "https://html.macosxjs.com/?https%3A%2F%2Fraw.githubusercontent.com%2Figiteam%2Fflipbook%2Frefs%2Fheads%2Fmain%2Fraw_flipbooks%2FChristopher_Kenworthy_2011_Master_Shots_Vol_2_Shooting_Great_Dialogue_Scenes%2FChristopher_Kenworthy_2011_Master_Shots_Vol_2_Shooting_Great_Dialogue_Scenes_flipbook.html",
-      "raw_html_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/raw_flipbooks/Christopher_Kenworthy_2011_Master_Shots_Vol_2_Shooting_Great_Dialogue_Scenes/Christopher_Kenworthy_2011_Master_Shots_Vol_2_Shooting_Great_Dialogue_Scenes_flipbook.html",
-      "zip_url": "https://github.com/igiteam/flipbook/releases/download/flipbook-christopher-kenworthy-2011-master-shots-vol-2-shooting-great-dialogue-scenes-057f0ed9ad/flipbook_057f0ed9ad982f528b13e3bbc804eb61.zip",
-      "cover_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/flipbookfavs/057f0ed9ad982f528b13e3bbc804eb61_cover.png",
-      "og_image_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/flipbookfavs/057f0ed9ad982f528b13e3bbc804eb61_og.png",
-      "release_tag": "flipbook-christopher-kenworthy-2011-master-shots-vol-2-shooting-great-dialogue-scenes-057f0ed9ad",
-      "source": "url",
-      "source_url": "https://archive.org/download/princip-toneta-mebel-iz-gnutoy-drevesiny-i-stalnyh-trubok-nyurnberg-1991/Christopher%20Kenworthy%20-%20%5B2011%5D%20-%20Master%20Shots.%20Vol.2.%20Shooting%20Great%20Dialogue%20Scenes.pdf",
-      "original_name": "Christopher Kenworthy - [2011] - Master Shots. Vol.2. Shooting Great Dialogue Scenes",
-      "display_title": "Christopher Kenworthy - [2011] - Master Shots. Vol.2. Shooting Great Dialogue Scenes"
-    },
-    {
-      "id": "6b9f259bd51fefbb8d6b105c757c7957",
-      "title": "Steven_D_Katz_1991_Film_directing_shot_by_shot",
-      "format": "pdf",
-      "page_count": 386,
-      "created_at": "2026-12-07T18:22:10.327659+00:00",
-      "timestamp": 1796667730,
-      "html_url": "https://html.macosxjs.com/?https%3A%2F%2Fraw.githubusercontent.com%2Figiteam%2Fflipbook%2Frefs%2Fheads%2Fmain%2Fraw_flipbooks%2FSteven_D_Katz_1991_Film_directing_shot_by_shot%2FSteven_D_Katz_1991_Film_directing_shot_by_shot_flipbook.html",
-      "raw_html_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/raw_flipbooks/Steven_D_Katz_1991_Film_directing_shot_by_shot/Steven_D_Katz_1991_Film_directing_shot_by_shot_flipbook.html",
-      "zip_url": "https://github.com/igiteam/flipbook/releases/download/flipbook-steven-d-katz-1991-film-directing-shot-by-shot-6b9f259bd5/flipbook_6b9f259bd51fefbb8d6b105c757c7957.zip",
-      "cover_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/flipbookfavs/6b9f259bd51fefbb8d6b105c757c7957_cover.png",
-      "og_image_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/flipbookfavs/6b9f259bd51fefbb8d6b105c757c7957_og.png",
-      "release_tag": "flipbook-steven-d-katz-1991-film-directing-shot-by-shot-6b9f259bd5",
-      "source": "url",
-      "source_url": "https://dn790002.ca.archive.org/0/items/steven-d.-katz-1991-film-directing-shot-by-shot/Steven%20D.%20Katz%20-%20%5B1991%5D%20-%20Film%20directing%20shot%20by%20shot.pdf",
-      "original_name": "Steven D. Katz - [1991] - Film directing shot by shot",
-      "display_title": "Steven D. Katz - [1991] - Film directing shot by shot"
-    }
+   
   ]
 }
