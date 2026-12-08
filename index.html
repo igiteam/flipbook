@@ -447,7 +447,7 @@
 
     <div class="shelf-container">
         <div id="bigshelf">
-            <div class="loading">📚 No flipbooks</div>
+            <div class="loading">📚 Flipbooks...</div>
         </div>
     </div>
 
@@ -704,7 +704,7 @@
 
         async function loadMagazinesFromJson() {
             const shelfDiv = document.getElementById('bigshelf');
-            shelfDiv.innerHTML = '<div class="loading">📚 No flipbooks</div>';
+            shelfDiv.innerHTML = '<div class="loading">📚 Flipbooks...</div>';
 
             try {
                 const rawList = await fetchFirstAvailableCatalog();
