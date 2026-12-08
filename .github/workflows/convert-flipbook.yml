@@ -40,9 +40,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config core.editor true
 
       - name: Write immediate queued progress state
         env:
+          GIT_EDITOR: "true"
           SOURCE_URL: ${{ inputs.pdf_url }}
           FORMAT: ${{ inputs.format || 'auto' }}
           CUSTOM_TITLE: ${{ inputs.title }}
@@ -101,7 +103,11 @@ jobs:
             git commit -m "Queue job progress" >/dev/null 2>&1 || true
             for _ in 1 2 3; do
               git fetch origin main >/dev/null 2>&1 || true
-              git rebase origin/main >/dev/null 2>&1 || { git rebase --abort >/dev/null 2>&1 || true; break; }
+              if ! git rebase origin/main >/dev/null 2>&1; then
+                git checkout --ours -- progress/ magazin-progress.json >/dev/null 2>&1 || true
+                git add progress/ magazin-progress.json >/dev/null 2>&1 || true
+                git rebase --continue >/dev/null 2>&1 || { git rebase --abort >/dev/null 2>&1 || true; break; }
+              fi
               git push origin main >/dev/null 2>&1 && break || sleep 2
             done
           fi
@@ -119,6 +125,7 @@ jobs:
 
       - name: Run convert_flipbook.py with live progress sync
         env:
+          GIT_EDITOR: "true"
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           SOURCE_URL: ${{ inputs.pdf_url }}
@@ -158,7 +165,7 @@ jobs:
 
           sync_progress || true
           while kill -0 "$PY_PID" 2>/dev/null; do
-            sleep 5
+            sleep 25
             sync_progress || true
           done
 
@@ -169,13 +176,23 @@ jobs:
 
       - name: Commit updated magazines.json, flipbookfavs, progress, and raw_flipbooks
         if: always()
+        env:
+          GIT_EDITOR: "true"
         run: |
           git add -f -A magazines.json flipbookfavs/ progress/ magazin-progress.json raw_flipbooks/ 2>/dev/null || true
           if ! git diff --staged --quiet; then
             git commit -m "Update magazines.json, flipbookfavs, progress, and raw_flipbooks"
             for _ in 1 2 3; do
               git fetch origin main
-              git rebase origin/main || (git checkout --ours -- magazines.json flipbookfavs/ progress/ magazin-progress.json raw_flipbooks/ && git add -f -A magazines.json flipbookfavs/ progress/ magazin-progress.json raw_flipbooks/ && git rebase --continue)
+              if ! git rebase origin/main; then
+                git checkout --ours -- magazines.json flipbookfavs/ progress/ magazin-progress.json raw_flipbooks/ 2>/dev/null || true
+                git add -f -A magazines.json flipbookfavs/ progress/ magazin-progress.json raw_flipbooks/ 2>/dev/null || true
+                git rebase --continue || {
+                  git rebase --abort || true
+                  git reset --soft origin/main
+                  git commit -m "Update magazines.json, flipbookfavs, progress, and raw_flipbooks"
+                }
+              fi
               git push origin main && break || sleep 2
             done
           else
