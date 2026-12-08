@@ -291,6 +291,7 @@
                                 if (p > 0 && p <= totalPages) loadPageImage(p, true);
                             });
                             preloadNearbyPages(currentPageNumber, mode);
+                            window.dispatchEvent(new CustomEvent('flipbook:pagechange', { detail: { page: currentPageNumber } }));
                         },
                         first: function () {
                             var view = $(this).turn('view') || [];
@@ -316,12 +317,12 @@
                 } catch (e) {}
             }
 
-            // Ensure current and neighboring pages are loaded right away
             var activeView = $mag.turn('view') || [pageToRestore];
             activeView.forEach(function (p) {
                 if (p > 0 && p <= totalPages) loadPageImage(p, true);
             });
             preloadNearbyPages(pageToRestore, displayMode);
+            window.dispatchEvent(new CustomEvent('flipbook:pagechange', { detail: { page: pageToRestore } }));
         }
 
         function loadScript(src) {
@@ -366,7 +367,6 @@
 
             createMagazine();
 
-            // Load initial pages in parallel without blocking flipbook startup
             for (var i = 1; i <= Math.min(6, totalPages); i++) {
                 loadPageImage(i, true);
             }
@@ -413,6 +413,282 @@
                 e.preventDefault();
             }
         }, { passive: false });
+    </script>
+
+    <script>
+        (function () {
+            var dragging = false;
+            window.pageScrollDragging = false;
+            var startY = 0;
+            var startScroll = 0;
+            var wheelTimeout = null;
+            var lastWheelTime = 0;
+
+            function getPagesCount() {
+                return (typeof totalPages !== 'undefined' && totalPages > 0) ? totalPages : 166;
+            }
+
+            function getBookTitle() {
+                return (typeof title !== 'undefined' && title) ? title : 'flipbook';
+            }
+
+            function readSavedPage() {
+                try {
+                    var saved = localStorage.getItem('flipbook_last_page_' + getBookTitle());
+                    var n = parseInt(saved, 10);
+                    if (!isNaN(n) && n >= 1 && n <= getPagesCount()) return n;
+                } catch (e) {}
+                return 1;
+            }
+
+            function writeSavedPage(pageNum) {
+                var n = Math.max(1, Math.min(getPagesCount(), parseInt(pageNum, 10) || 1));
+                try {
+                    localStorage.setItem('flipbook_last_page_' + getBookTitle(), n);
+                } catch (e) {}
+                return n;
+            }
+
+            function createRibbonOverlay() {
+                if (document.getElementById('pageScrollOverlay')) return;
+                var total = getPagesCount();
+                var initialPage = readSavedPage();
+
+                var html =
+                    '<div id="pageScrollOverlay" style="position:fixed;left:50%;transform:translateX(-50%);top:0;bottom:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:1;">' +
+                        '<div class="vertical-ribbon-base" style="position:absolute;overflow:hidden;left:50%;transform:translateX(-50%);top:50%;margin-top:-42.5vh;font-size:14px;font-weight:bold;color:#fff;--r:0.8em;border-inline:0.5em solid #0000;padding:0.5em 0.2em calc(var(--r) + 0.2em);clip-path:polygon(0 0, 100% 0, 100% 100%, calc(100% - 0.5em) 100%, 50% calc(100% - var(--r)), 0.5em 100%, 0 100%);background:#7b241c url(\'https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/ribbon.png\') repeat-y center top / 100% auto;width:48px;height:85vh;display:flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow:2px 2px 8px rgba(0,0,0,0.3);z-index:9998;">' +
+                            '<span style="writing-mode:vertical-rl;text-orientation:mixed;"></span>' +
+                        '</div>' +
+                        '<div id="pageDisplayCenter" style="position:absolute;left:28px;top:calc(50% - 3px);transform:translateY(-50%);font-family:\'Georgia\',\'Times New Roman\',serif;font-size:12px;font-style:italic;color:#fff8e7;background:#5c1a14 url(\'https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/ribbon2.png\') no-repeat center / 100% 100%;padding:8px;border-radius:0 4px 4px 0;backdrop-filter:blur(4px);pointer-events:none;white-space:nowrap;z-index:10;box-shadow:2px 2px 8px rgba(0,0,0,0.3);opacity:1;letter-spacing:0.5px;">' +
+                            initialPage + ' / ' + total +
+                        '</div>' +
+                        '<div id="pageSliderContainer" style="position:relative;width:32px;height:85vh;background:transparent;touch-action:none;pointer-events:auto;cursor:grab;z-index:9999;">' +
+                            '<div style="position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;pointer-events:none;">' +
+                                '<div id="pageTrack" style="position:absolute;top:0;left:0;width:100%;height:100%;transition:none;"></div>' +
+                            '</div>' +
+                            '<div style="position:absolute;left:50%;top:50%;transform:translate(-50%, -50%);font-size:20px;width:36px;height:40px;z-index:15;pointer-events:none;display:flex;align-items:center;justify-content:center;">' +
+                                '<span style="writing-mode:vertical-rl;text-orientation:mixed;">📖</span>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+
+                document.body.insertAdjacentHTML('beforeend', html);
+                positionOverlay();
+                buildNotches();
+                setTrackToPage(initialPage);
+            }
+
+            function positionOverlay() {
+                var overlay = document.getElementById('pageScrollOverlay');
+                if (!overlay) return;
+                var isLandscape = window.matchMedia('(orientation: landscape)').matches;
+                var isIPad = /iPad|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document;
+                if (!isLandscape) {
+                    overlay.style.left = isIPad ? '15px' : '0px';
+                    overlay.style.transform = 'translateX(0)';
+                } else {
+                    overlay.style.left = '50%';
+                    overlay.style.transform = 'translateX(-50%)';
+                }
+            }
+
+            function buildNotches() {
+                var track = document.getElementById('pageTrack');
+                var container = document.getElementById('pageSliderContainer');
+                if (!track || !container) return;
+                track.innerHTML = '';
+                var total = getPagesCount();
+                var notchCount = Math.min(total, 51);
+                var h = container.offsetHeight || Math.max(120, window.innerHeight * 0.85);
+                var spacing = h / Math.max(1, notchCount - 1);
+                var centerX = (container.offsetWidth || 32) / 2;
+                var centerIdx = Math.floor(notchCount / 2);
+
+                for (var i = 0; i < notchCount; i++) {
+                    var notch = document.createElement('div');
+                    notch.style.position = 'absolute';
+                    notch.style.borderRadius = '1px';
+                    notch.style.pointerEvents = 'none';
+                    notch.style.top = (i * spacing) + 'px';
+                    var diff = i - centerIdx;
+                    if (diff === 0) {
+                        notch.style.width = '22px';
+                        notch.style.height = '3px';
+                        notch.style.left = (centerX - 11) + 'px';
+                        notch.style.backgroundColor = 'rgba(255,215,0,0.95)';
+                        notch.style.boxShadow = '0 0 4px rgba(255,215,0,0.6)';
+                    } else if (Math.abs(diff) % 5 === 0) {
+                        notch.style.width = '18px';
+                        notch.style.height = '2px';
+                        notch.style.left = (centerX - 9) + 'px';
+                        notch.style.backgroundColor = 'rgba(255,215,150,0.85)';
+                    } else {
+                        notch.style.width = '10px';
+                        notch.style.height = '1.5px';
+                        notch.style.left = (centerX - 5) + 'px';
+                        notch.style.backgroundColor = 'rgba(255,235,200,0.65)';
+                    }
+                    track.appendChild(notch);
+                }
+                track.style.height = h + 'px';
+            }
+
+            function setTrackToPage(pageNum) {
+                var track = document.getElementById('pageTrack');
+                var container = document.getElementById('pageSliderContainer');
+                if (!track || !container) return;
+                var total = getPagesCount();
+                var clamped = Math.max(1, Math.min(total, parseInt(pageNum, 10) || 1));
+                var progress = (clamped - 1) / Math.max(1, total - 1);
+                var h = container.offsetHeight || Math.max(120, window.innerHeight * 0.85);
+                var scrollY = -(progress * h) + (h / 2);
+                track.style.transform = 'translateY(' + scrollY + 'px)';
+            }
+
+            function pageFromScroll(scrollY) {
+                var container = document.getElementById('pageSliderContainer');
+                var h = (container && container.offsetHeight) || Math.max(120, window.innerHeight * 0.85);
+                var progress = (-scrollY + (h / 2)) / h;
+                var clamped = Math.max(0, Math.min(1, progress));
+                return Math.floor(clamped * Math.max(1, getPagesCount() - 1)) + 1;
+            }
+
+            function setBadgeText(pageNum, persist) {
+                var badge = document.getElementById('pageDisplayCenter');
+                var p = persist ? writeSavedPage(pageNum) : Math.max(1, Math.min(getPagesCount(), parseInt(pageNum, 10) || 1));
+                if (badge) badge.textContent = p + ' / ' + getPagesCount();
+                return p;
+            }
+
+            function bindRibbonEvents() {
+                var container = document.getElementById('pageSliderContainer');
+                var track = document.getElementById('pageTrack');
+                if (!container || !track) return;
+
+                function beginDrag(clientY) {
+                    dragging = true;
+                    window.pageScrollDragging = true;
+                    container.style.cursor = 'grabbing';
+                    startY = clientY;
+                    var m = (track.style.transform || '').match(/translateY\(([^)]+)\)/);
+                    startScroll = m ? (parseFloat(m[1]) || 0) : 0;
+                    setBadgeText(pageFromScroll(startScroll), false);
+                }
+
+                function moveDrag(clientY) {
+                    if (!dragging) return;
+                    var nextScroll = startScroll + (clientY - startY);
+                    track.style.transform = 'translateY(' + nextScroll + 'px)';
+                    var p = pageFromScroll(nextScroll);
+                    setBadgeText(p, false);
+                    if (typeof safeTurnPage === 'function') safeTurnPage(p);
+                }
+
+                function endDrag() {
+                    if (!dragging) return;
+                    dragging = false;
+                    window.pageScrollDragging = false;
+                    container.style.cursor = 'grab';
+                    var m = (track.style.transform || '').match(/translateY\(([^)]+)\)/);
+                    var scroll = m ? (parseFloat(m[1]) || 0) : 0;
+                    var p = pageFromScroll(scroll);
+                    setTrackToPage(p);
+                    setBadgeText(p, true);
+                    if (typeof safeTurnPage === 'function') safeTurnPage(p);
+                }
+
+                container.addEventListener('mousedown', function (e) {
+                    e.preventDefault();
+                    beginDrag(e.clientY);
+                });
+                document.addEventListener('mousemove', function (e) {
+                    if (!dragging) return;
+                    e.preventDefault();
+                    moveDrag(e.clientY);
+                });
+                document.addEventListener('mouseup', endDrag);
+
+                container.addEventListener('touchstart', function (e) {
+                    if (!e.touches.length) return;
+                    e.preventDefault();
+                    beginDrag(e.touches[0].clientY);
+                }, { passive: false });
+                container.addEventListener('touchmove', function (e) {
+                    if (!dragging || !e.touches.length) return;
+                    e.preventDefault();
+                    moveDrag(e.touches[0].clientY);
+                }, { passive: false });
+                container.addEventListener('touchend', function (e) {
+                    if (dragging) {
+                        e.preventDefault();
+                        endDrag();
+                    }
+                }, { passive: false });
+
+                window.addEventListener('wheel', function (e) {
+                    if (window.pageScrollDragging || e.ctrlKey) return;
+                    var now = Date.now();
+                    if (now - lastWheelTime < 80) return;
+                    lastWheelTime = now;
+                    e.preventDefault();
+
+                    var h = container.offsetHeight || Math.max(120, window.innerHeight * 0.85);
+                    var m = (track.style.transform || '').match(/translateY\(([^)]+)\)/);
+                    var currentScroll = m ? (parseFloat(m[1]) || 0) : 0;
+                    var nextScroll = Math.max(-(h / 2), Math.min(h / 2, currentScroll + (e.deltaY * 1.5)));
+                    track.style.transform = 'translateY(' + nextScroll + 'px)';
+                    var p = pageFromScroll(nextScroll);
+                    setBadgeText(p, false);
+                    if (typeof safeTurnPage === 'function') safeTurnPage(p);
+
+                    if (wheelTimeout) clearTimeout(wheelTimeout);
+                    wheelTimeout = setTimeout(function () {
+                        var m2 = (track.style.transform || '').match(/translateY\(([^)]+)\)/);
+                        var finalScroll = m2 ? (parseFloat(m2[1]) || 0) : 0;
+                        var finalPage = pageFromScroll(finalScroll);
+                        setTrackToPage(finalPage);
+                        setBadgeText(finalPage, true);
+                        if (typeof safeTurnPage === 'function') safeTurnPage(finalPage);
+                    }, 120);
+                }, { passive: false });
+
+                window.addEventListener('flipbook:pagechange', function (e) {
+                    if (!dragging && e.detail && e.detail.page) {
+                        setTrackToPage(e.detail.page);
+                        setBadgeText(e.detail.page, false);
+                    }
+                });
+
+                window.addEventListener('resize', function () {
+                    positionOverlay();
+                    buildNotches();
+                    setTrackToPage(readSavedPage());
+                });
+
+                window.addEventListener('orientationchange', function () {
+                    setTimeout(function () {
+                        positionOverlay();
+                        buildNotches();
+                        setTrackToPage(readSavedPage());
+                    }, 180);
+                });
+            }
+
+            function initRibbon() {
+                if (!document.body) {
+                    setTimeout(initRibbon, 50);
+                    return;
+                }
+                createRibbonOverlay();
+                bindRibbonEvents();
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initRibbon, { once: true });
+            } else {
+                initRibbon();
+            }
+        })();
     </script>
 </body>
 </html>
