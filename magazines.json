@@ -1,4 +1,23 @@
 {
   "success": true,
-  "history": []
+  "history": [
+    {
+      "id": "319964a8295faa356503736e52137c95",
+      "title": "Barthes_Roland_Mythologies_EN_1972",
+      "format": "pdf",
+      "page_count": 166,
+      "created_at": "2026-12-08T19:41:47.093317+00:00",
+      "timestamp": 1796758907,
+      "html_url": "https://html.macosxjs.com/?https%3A%2F%2Fraw.githubusercontent.com%2Figiteam%2Fflipbook%2Frefs%2Fheads%2Fmain%2Fraw_flipbooks%2FBarthes_Roland_Mythologies_EN_1972%2FBarthes_Roland_Mythologies_EN_1972_flipbook.html",
+      "raw_html_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/raw_flipbooks/Barthes_Roland_Mythologies_EN_1972/Barthes_Roland_Mythologies_EN_1972_flipbook.html",
+      "zip_url": "https://github.com/igiteam/flipbook/releases/download/flipbook-barthes-roland-mythologies-en-1972-319964a829/flipbook_319964a8295faa356503736e52137c95.zip",
+      "cover_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/flipbookfavs/319964a8295faa356503736e52137c95_cover.png",
+      "og_image_url": "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/flipbookfavs/319964a8295faa356503736e52137c95_og.png",
+      "release_tag": "flipbook-barthes-roland-mythologies-en-1972-319964a829",
+      "source": "url",
+      "source_url": "https://archive.org/download/filmschool_202612/Barthes_Roland_Mythologies_EN_1972.pdf",
+      "original_name": "Barthes Roland Mythologies EN 1972",
+      "display_title": "Barthes Roland Mythologies EN 1972"
+    }
+  ]
 }
