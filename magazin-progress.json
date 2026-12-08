@@ -5,13 +5,14 @@
     "display_title": "The film editing room handbook Norman Hollyn",
     "source_url": "https://archive.org/download/filmschool_202612/The_film_editing_room_handbook-Norman%20Hollyn.pdf",
     "format": "pdf",
-    "stage": "rendering",
+    "stage": "packaging",
     "status": "in_progress",
-    "message": "Rendering page 270 of 307",
-    "percent": 64,
-    "current_page": 270,
+    "message": "Packaging flipbook ZIP archive...",
+    "percent": 82,
+    "current_page": 307,
     "total_pages": 307,
-    "updated_at": "2026-12-08T19:09:17.041123+00:00"
+    "updated_at": "2026-12-08T19:09:41.880615+00:00",
+    "raw_dir": "raw_flipbooks/The_film_editing_room_handbook_Norman_Hollyn"
   },
   "057f0ed9ad982f528b13e3bbc804eb61": {
     "id": "057f0ed9ad982f528b13e3bbc804eb61",
