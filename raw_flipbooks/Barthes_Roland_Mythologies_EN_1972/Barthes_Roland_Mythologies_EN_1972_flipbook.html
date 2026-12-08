@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
+    
     <!-- Favicons -->
     <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/flipbookfavs/319964a8295faa356503736e52137c95_fav.png">
     <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/flipbookfavs/319964a8295faa356503736e52137c95_fav.png" sizes="180x180">
-
+    
     <!-- Open Graph / Social Media Meta Tags -->
     <meta property="og:title" content="Barthes_Roland_Mythologies_EN_1972 - Interactive Flipbook">
     <meta property="og:description" content="Interactive flipbook magazine with 166 pages. Read online with realistic page-turning effects.">
@@ -20,83 +20,82 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://html.macosxjs.com/?https%3A%2F%2Fraw.githubusercontent.com%2Figiteam%2Fflipbook%2Frefs%2Fheads%2Fmain%2Fraw_flipbooks%2FBarthes_Roland_Mythologies_EN_1972%2FBarthes_Roland_Mythologies_EN_1972_flipbook.html">
     <meta property="og:site_name" content="PDF to FlipBook">
-
+    
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Barthes_Roland_Mythologies_EN_1972 - FlipBook">
     <meta name="twitter:description" content="Interactive flipbook magazine with 166 pages">
     <meta name="twitter:image" content="https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/flipbookfavs/319964a8295faa356503736e52137c95_og.png">
     <meta name="twitter:image:alt" content="Barthes_Roland_Mythologies_EN_1972 flipbook preview">
-
+    
+    <!-- Additional OG tags for better sharing -->
     <meta property="og:locale" content="en_US">
+    
     <title>Barthes_Roland_Mythologies_EN_1972 - FlipBook</title>
+    <script type="text/javascript" src="https://raw.githubusercontent.com/igiteam/pdftoflipbook/refs/heads/main/jquery-1.12.4.min.js"></script>
+    <script type="text/javascript" src="https://raw.githubusercontent.com/igiteam/pdftoflipbook/refs/heads/main/magazine_turn.js"></script>
     <style>
         *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
-        html, body {
-            width: 100%;
-            height: 100%;
-            min-height: 100%;
-            overflow: hidden;
-            overscroll-behavior: none;
-            touch-action: manipulation;
-        }
-
+        
         body {
             background: #2c3e50;
             display: flex;
             justify-content: center;
             align-items: center;
+            min-height: 100vh;
             font-family: 'Segoe UI', Arial, sans-serif;
-            position: relative;
+            padding: 0px;
+            overflow: hidden;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
             -webkit-overflow-scrolling: touch;
+            overscroll-behavior: none;
         }
-
+        
         #magazine {
-            width: 100%;
-            height: 100%;
-            min-height: 100%;
-            position: relative;
+            width: 100vw;
+            height: 100vh;
             background: #fff;
             overscroll-behavior: none;
-            touch-action: pinch-zoom pan-x pan-y;
         }
-
+        
         #magazine .turn-page {
-            position: relative;
-            overflow: hidden;
+            background-size: 100.5% 100.5% !important;
+            background-position: center;
+            background-repeat: no-repeat;
             background-color: #cbcbcb63;
         }
-
-        #magazine .turn-page .page-img {
+        
+        html {
+            overflow: hidden;
+            position: fixed;
             width: 100%;
             height: 100%;
-            object-fit: contain;
-            display: block;
-            user-select: auto;
-            -webkit-user-select: auto;
-            -webkit-touch-callout: default;
+            overscroll-behavior: none;
+            touch-action: pan-y pinch-zoom;
         }
-
-        #magazine:not(.single-mode) .turn-page .page-img {
-            object-fit: fill;
+        
+        .turn-page.loading {
+            position: relative;
         }
-
+        
         .turn-page.loading::after {
-            content: '📰';
+            content: "📰";
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
             font-size: 40px;
             animation: spin 1s linear infinite;
-            pointer-events: none;
         }
-
+        
         @keyframes spin {
             from {
                 transform: translate(-50%, -50%) rotate(0deg);
@@ -105,88 +104,116 @@
                 transform: translate(-50%, -50%) rotate(360deg);
             }
         }
+        
+        @media (hover: none) and (pointer: coarse) {
+            html, body {
+                margin: 0 !important;
+                padding: 0 !important;
+                top: 0 !important;
+                left: 0 !important;
+                position: fixed !important;
+            }
+            body {
+                display: block !important;
+                align-items: flex-start !important;
+                justify-content: flex-start !important;
+            }
+            #magazine {
+                top: 0 !important;
+                left: 0 !important;
+                position: absolute !important;
+                margin: 0 !important;
+            }
+            #pageScrollOverlay {
+                top: 0 !important;
+                bottom: 0 !important;
+                transform: translateX(-50%) !important;
+            }
+        }
+    
+        /* Fix for ALL elements during zoom - not just the magazine */
+        html, body {
+            height: 100% !important;
+            min-height: 100% !important;
+            overflow: hidden !important;
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            width: 100% !important;
+        }
+
+        #magazine {
+            height: 100% !important;
+            min-height: 100% !important;
+            width: 100% !important;
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+        }
+
+        #magazine.single-mode {
+            height: 100% !important;
+            min-height: 100% !important;
+        }
+
+        #magazine.single-mode .turn-page {
+            height: 100% !important;
+            min-height: 100% !important;
+            background-size: contain !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+        }
     </style>
 </head>
 <body>
     <div id="magazine"></div>
     <script>
-        var totalPages = 166;
-        var title = 'Barthes_Roland_Mythologies_EN_1972';
-        var JQUERY_URLS = [
-            "https://cdn.jsdelivr.net/gh/igiteam/flipbook@main/jquery-1.12.4.min.js",
-            "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/jquery-1.12.4.min.js",
-            "https://raw.githubusercontent.com/igiteam/pdftoflipbook/refs/heads/main/jquery-1.12.4.min.js",
-            "jquery-1.12.4.min.js"
-        ];
-        var TURN_URLS = [
-            "https://cdn.jsdelivr.net/gh/igiteam/flipbook@main/magazine_turn.js",
-            "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/magazine_turn.js",
-            "https://raw.githubusercontent.com/igiteam/pdftoflipbook/refs/heads/main/magazine_turn.js",
-            "magazine_turn.js"
-        ];
-
-        var currentPageNumber = 1;
-        var turnInstance = null;
-        var loadedPages = new Set();
-        var loadingPages = new Set();
-
-        function clampPage(pageNum) {
-            var n = parseInt(pageNum, 10);
-            if (isNaN(n) || n < 1) return 1;
-            if (n > totalPages) return totalPages;
-            return n;
-        }
-
+        const totalPages = 166;
+        const title = 'Barthes_Roland_Mythologies_EN_1972';
+        
+        let currentPageNumber = 1;
+        let turnInstance = null;
+        let isRebuilding = false;
+        let loadedPages = new Set();
+        let loadingPages = new Set();
+        let preloadQueue = [];
+        
         function getSavedPage() {
-            try {
-                var saved = localStorage.getItem('flipbook_last_page_' + title);
-                if (saved && !isNaN(saved)) return clampPage(saved);
-            } catch (e) {}
+            const storageKey = 'flipbook_last_page_' + title;
+            const saved = localStorage.getItem(storageKey);
+            if (saved && !isNaN(saved) && saved >= 1 && saved <= totalPages) {
+                return parseInt(saved);
+            }
             return 1;
         }
 
         function savePage(pageNum) {
-            try {
-                localStorage.setItem('flipbook_last_page_' + title, clampPage(pageNum));
-            } catch (e) {}
+            const storageKey = 'flipbook_last_page_' + title;
+            localStorage.setItem(storageKey, pageNum);
         }
-
-        function safeTurnPage(pageNum) {
-            var $ = window.jQuery;
-            if (!$ || !turnInstance || !$.fn || typeof turnInstance.turn !== 'function') return;
-            var target = clampPage(pageNum);
-            try {
-                turnInstance.turn('page', target);
-            } catch (e) {
-                console.warn('Turn page skipped:', e);
-            }
-        }
-
+        
         function createMagazine() {
-            var $ = window.jQuery;
-            if (!$) return;
-            var $mag = $('#magazine');
-            if (!$mag.length) return;
-            $mag.empty();
-            for (var i = 1; i <= totalPages; i++) {
-                var pageDiv = $('<div>')
+            const magazine = $('#magazine');
+            magazine.empty();
+            for (let i = 1; i <= totalPages; i++) {
+                const pageDiv = $('<div>')
                     .addClass('turn-page loading')
                     .attr('data-page', i)
                     .attr('data-loaded', 'false');
-                $mag.append(pageDiv);
+                magazine.append(pageDiv);
             }
         }
-
-        function loadPageImage(pageNum, priority) {
-            return new Promise(function (resolve) {
-                pageNum = clampPage(pageNum);
+        
+        function loadPageImage(pageNum, priority = false) {
+            return new Promise((resolve) => {
                 if (loadedPages.has(pageNum) || loadingPages.has(pageNum)) {
                     resolve();
                     return;
                 }
-                var $ = window.jQuery;
-                var pageDiv = $ ? $('.turn-page[data-page="' + pageNum + '"]') : null;
-                if (!pageDiv || !pageDiv.length) {
+                const pageDiv = $('.turn-page[data-page="' + pageNum + '"]');
+                if (!pageDiv.length) {
                     resolve();
                     return;
                 }
@@ -195,19 +222,11 @@
                     resolve();
                     return;
                 }
-
                 loadingPages.add(pageNum);
-                var imgPath = title + '_page_' + pageNum + '.png';
-                var imgEl = pageDiv.find('img.page-img')[0];
-                if (!imgEl) {
-                    imgEl = document.createElement('img');
-                    imgEl.className = 'page-img';
-                    imgEl.alt = title + ' — Page ' + pageNum;
-                    imgEl.decoding = 'async';
-                    pageDiv.append(imgEl);
-                }
-
-                imgEl.onload = function () {
+                const img = new Image();
+                const imgPath = title + '_page_' + pageNum + '.png';
+                img.onload = function () {
+                    pageDiv.css('background-image', 'url(' + imgPath + ')');
                     pageDiv.removeClass('loading');
                     pageDiv.attr('data-loaded', 'true');
                     loadedPages.add(pageNum);
@@ -215,63 +234,55 @@
                     if (priority) console.log('[Priority] Page ' + pageNum + ' loaded');
                     resolve();
                 };
-
-                imgEl.onerror = function () {
-                    var fallbackSvg = 'data:image/svg+xml,' + encodeURIComponent(
-                        '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">' +
-                        '<rect width="100%" height="100%" fill="#333"/>' +
-                        '<text x="50%" y="50%" text-anchor="middle" fill="#666" font-size="20">Page ' + pageNum + '</text>' +
-                        '</svg>'
-                    );
-                    imgEl.onerror = null;
-                    imgEl.src = fallbackSvg;
+                img.onerror = function () {
+                    pageDiv.css('background-image', 'url(\'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100%25" height="100%25"%3E%3Crect width="100%25" height="100%25" fill="%23333"/%3E%3Ctext x="50%25" y="50%25" text-anchor="middle" fill="%23666" font-size="20"%3EPage ' + pageNum + '%3C/text%3E%3C/svg%3E\')');
                     pageDiv.removeClass('loading');
                     pageDiv.attr('data-loaded', 'error');
                     loadingPages.delete(pageNum);
                     console.warn('Failed to load page ' + pageNum + ': ' + imgPath);
                     resolve();
                 };
-
-                imgEl.src = imgPath;
+                img.src = imgPath;
             });
         }
-
+        
         function preloadNearbyPages(currentPage, displayMode) {
-            var pagesToPreload = [
-                currentPage + 1, currentPage + 2, currentPage + 3,
-                currentPage + 4, currentPage + 5, currentPage - 1, currentPage - 2
-            ];
-            var pagesToLoad = pagesToPreload.filter(function (p) {
-                return p >= 1 && p <= totalPages && !loadedPages.has(p) && !loadingPages.has(p);
-            });
-            if (!pagesToLoad.length) return;
-
-            if (displayMode === 'single' && currentPage + 1 <= totalPages && !loadedPages.has(currentPage + 1)) {
-                loadPageImage(currentPage + 1, true);
+            let pagesToPreload = [];
+            if (displayMode === 'single') {
+                pagesToPreload = [currentPage + 1, currentPage + 2, currentPage + 3, currentPage + 4, currentPage + 5, currentPage - 1, currentPage - 2];
+            } else {
+                pagesToPreload = [currentPage + 1, currentPage + 2, currentPage + 3, currentPage + 4, currentPage - 1, currentPage - 2];
             }
-            pagesToLoad.forEach(function (p, idx) {
-                if (p !== currentPage + 1) {
-                    setTimeout(function () {
-                        if (!loadedPages.has(p) && !loadingPages.has(p)) loadPageImage(p, false);
-                    }, idx * 120);
-                }
+            const pagesToLoad = pagesToPreload.filter(pageNum => {
+                return pageNum >= 1 && pageNum <= totalPages && !loadedPages.has(pageNum) && !loadingPages.has(pageNum);
             });
+            if (pagesToLoad.length > 0) {
+                if (displayMode === 'single' && currentPage + 1 <= totalPages && !loadedPages.has(currentPage + 1)) {
+                    loadPageImage(currentPage + 1, true);
+                }
+                pagesToLoad.forEach((pageNum, index) => {
+                    if (pageNum !== currentPage + 1) {
+                        setTimeout(() => {
+                            if (!loadedPages.has(pageNum) && !loadingPages.has(pageNum)) loadPageImage(pageNum);
+                        }, index * 150);
+                    }
+                });
+            }
         }
-
+        
         function initFlipBook() {
-            var $ = window.jQuery;
-            if (!$ || !$.fn || typeof $.fn.turn !== 'function') return;
-
-            var isLandscape = window.matchMedia('(orientation: landscape)').matches;
-            var displayMode = isLandscape ? 'double' : 'single';
-            var pageToRestore = clampPage(currentPageNumber);
-            var $mag = $('#magazine');
-
-            $mag.toggleClass('single-mode', displayMode === 'single');
-
-            if (!$mag.data('turn')) {
-                $mag.turn({
-                    pages: totalPages,
+            if (isRebuilding) return;
+            isRebuilding = true;
+            const isLandscape = window.matchMedia('(orientation: landscape)').matches;
+            const displayMode = isLandscape ? 'double' : 'single';
+            let pageToRestore = currentPageNumber;
+            if (pageToRestore < 1) pageToRestore = 1;
+            if (pageToRestore > totalPages) pageToRestore = totalPages;
+            if (turnInstance) {
+                try { $('#magazine').turn('destroy'); } catch (e) { console.log('Destroy error:', e); }
+            }
+            setTimeout(() => {
+                $('#magazine').turn({
                     display: displayMode,
                     acceleration: true,
                     gradients: !$.isTouch,
@@ -280,211 +291,288 @@
                     page: pageToRestore,
                     when: {
                         turning: function (e, page) {
-                            if (page >= 1 && page <= totalPages) loadPageImage(page, true);
+                            if (page >= 1 && page <= totalPages && !loadedPages.has(page)) loadPageImage(page, true);
                         },
                         turned: function (e, page) {
-                            currentPageNumber = clampPage(page);
-                            savePage(currentPageNumber);
-                            var mode = $(this).turn('display');
-                            var view = $(this).turn('view') || [];
-                            view.forEach(function (p) {
-                                if (p > 0 && p <= totalPages) loadPageImage(p, true);
-                            });
-                            preloadNearbyPages(currentPageNumber, mode);
-                            window.dispatchEvent(new CustomEvent('flipbook:pagechange', { detail: { page: currentPageNumber } }));
+                            currentPageNumber = page;
+                            savePage(page);
+                            const currentDisplayMode = $(this).turn('display');
+                            const visiblePages = $(this).turn('view');
+                            visiblePages.forEach(pageNum => { if (pageNum > 0 && pageNum <= totalPages) loadPageImage(pageNum); });
+                            preloadNearbyPages(page, currentDisplayMode);
                         },
                         first: function () {
-                            var view = $(this).turn('view') || [];
-                            view.forEach(function (p) {
-                                if (p > 0 && p <= totalPages) loadPageImage(p, true);
-                            });
-                            preloadNearbyPages(pageToRestore, $(this).turn('display'));
+                            const firstPages = $(this).turn('view');
+                            firstPages.forEach(pageNum => { if (pageNum > 0 && pageNum <= totalPages) loadPageImage(pageNum); });
+                            const currentDisplayMode = $(this).turn('display');
+                            preloadNearbyPages(pageToRestore, currentDisplayMode);
                         },
                         missing: function (e, pages) {
-                            for (var i = 0; i < pages.length; i++) {
+                            for (let i = 0; i < pages.length; i++) {
                                 if (pages[i] >= 1 && pages[i] <= totalPages) loadPageImage(pages[i], true);
                             }
                         }
                     }
                 });
-                turnInstance = $mag;
-            } else {
-                if ($mag.turn('display') !== displayMode) {
-                    $mag.turn('display', displayMode);
-                }
+                turnInstance = $('#magazine');
+                isRebuilding = false;
+                console.log('Flip book initialized: ' + displayMode + ' mode, page ' + pageToRestore);
+            }, 50);
+        }
+        
+        createMagazine();
+        
+        async function initialPreload() {
+            for (let i = 1; i <= 6; i++) {
+                if (i <= totalPages) await loadPageImage(i, true);
+            }
+            console.log('Initial preload complete');
+        }
+        
+        currentPageNumber = getSavedPage();
+        initialPreload();
+        $(window).ready(function () { initFlipBook(); });
+        
+        $(window).on('orientationchange', function () {
+            if (turnInstance) {
                 try {
-                    $mag.turn('size', $mag.width() || window.innerWidth, $mag.height() || window.innerHeight);
-                } catch (e) {}
+                    const currentView = turnInstance.turn('view');
+                    if (currentView && currentView.length) currentPageNumber = currentView[0] || currentPageNumber;
+                } catch (e) { }
             }
-
-            var activeView = $mag.turn('view') || [pageToRestore];
-            activeView.forEach(function (p) {
-                if (p > 0 && p <= totalPages) loadPageImage(p, true);
-            });
-            preloadNearbyPages(pageToRestore, displayMode);
-            window.dispatchEvent(new CustomEvent('flipbook:pagechange', { detail: { page: pageToRestore } }));
-        }
-
-        function loadScript(src) {
-            return new Promise(function (resolve, reject) {
-                var s = document.createElement('script');
-                s.src = src;
-                s.async = false;
-                s.onload = function () { resolve(true); };
-                s.onerror = function () {
-                    s.remove();
-                    reject(new Error('Failed to load: ' + src));
-                };
-                (document.head || document.documentElement).appendChild(s);
-            });
-        }
-
-        async function loadScriptWithFallback(urls, checkFn) {
-            if (checkFn && checkFn()) return true;
-            for (var i = 0; i < urls.length; i++) {
-                try {
-                    await loadScript(urls[i]);
-                    if (!checkFn || checkFn()) return true;
-                } catch (err) {
-                    console.warn(err.message);
-                }
-            }
-            return Boolean(checkFn && checkFn());
-        }
-
-        var __flipbookBooted = false;
-        async function bootFlipbookEngine() {
-            if (__flipbookBooted) return;
-            __flipbookBooted = true;
-            currentPageNumber = getSavedPage();
-
-            var jqOk = await loadScriptWithFallback(JQUERY_URLS, function () { return Boolean(window.jQuery); });
-            if (jqOk && !window.$) window.$ = window.jQuery;
-
-            var turnOk = await loadScriptWithFallback(TURN_URLS, function () {
-                return Boolean(window.jQuery && window.jQuery.fn && typeof window.jQuery.fn.turn === 'function');
-            });
-
-            createMagazine();
-
-            for (var i = 1; i <= Math.min(6, totalPages); i++) {
-                loadPageImage(i, true);
-            }
-            if (currentPageNumber > 6) {
-                loadPageImage(currentPageNumber, true);
-            }
-
-            if (turnOk) {
+            setTimeout(() => {
+                createMagazine();
+                loadedPages.clear();
+                loadingPages.clear();
+                preloadQueue = [];
                 initFlipBook();
-            } else {
-                console.error('Turn.js failed to load from all fallback URLs.');
-            }
-        }
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', bootFlipbookEngine, { once: true });
-        } else {
-            bootFlipbookEngine();
-        }
-
-        window.addEventListener('orientationchange', function () {
-            setTimeout(function () {
-                initFlipBook();
-            }, 150);
+                initialPreload();
+            }, 100);
         });
-
-        var resizeTimer;
-        window.addEventListener('resize', function () {
+        
+        let resizeTimer;
+        $(window).on('resize', function () {
             clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(function () {
-                initFlipBook();
+            resizeTimer = setTimeout(() => {
+                if (turnInstance) {
+                    try {
+                        const currentView = turnInstance.turn('view');
+                        if (currentView && currentView.length) currentPageNumber = currentView[0] || currentPageNumber;
+                    } catch (e) { }
+                    const isLandscape = window.matchMedia('(orientation: landscape)').matches;
+                    const displayMode = isLandscape ? 'double' : 'single';
+                    if (turnInstance.turn('display') !== displayMode) {
+                        setTimeout(() => {
+                            createMagazine();
+                            loadedPages.clear();
+                            loadingPages.clear();
+                            preloadQueue = [];
+                            initFlipBook();
+                            initialPreload();
+                        }, 100);
+                    } else {
+                        try { turnInstance.turn('resize'); } catch (e) { }
+                    }
+                }
             }, 200);
         });
-
-        window.addEventListener('keydown', function (e) {
-            var $ = window.jQuery;
-            if (!$ || !turnInstance || !$.fn || typeof turnInstance.turn !== 'function') return;
-            if (e.keyCode === 37) { turnInstance.turn('previous'); e.preventDefault(); }
-            else if (e.keyCode === 39) { turnInstance.turn('next'); e.preventDefault(); }
+        
+        $(window).bind('keydown', function (e) {
+            if (e.keyCode == 37) { $('#magazine').turn('previous'); e.preventDefault(); }
+            else if (e.keyCode == 39) { $('#magazine').turn('next'); e.preventDefault(); }
         });
-
-        document.addEventListener('touchstart', function (e) {
-            if (e.touches.length === 1 && e.touches[0].clientX < 20) {
-                e.preventDefault();
-            }
+        
+        document.body.addEventListener('touchmove', function (e) {
+            if (e.target === document.body || e.target === document.documentElement) e.preventDefault();
         }, { passive: false });
+        
+        document.body.addEventListener('touchend', function () {
+            setTimeout(() => {
+                if (turnInstance) {
+                    try {
+                        const currentView = turnInstance.turn('view');
+                        if (currentView && currentView.length) {
+                            currentPageNumber = currentView[0] || currentPageNumber;
+                            savePage(currentPageNumber);
+                        }
+                    } catch (e) { }
+                }
+            }, 100);
+        });
+        
+        console.log('Flip book initialized with ' + totalPages + ' pages (aggressive preloading enabled)');
+        console.log('Next page is preloaded before you flip for smooth transitions');
     </script>
 
     <script>
         (function () {
-            var dragging = false;
-            window.pageScrollDragging = false;
-            var startY = 0;
-            var startScroll = 0;
-            var wheelTimeout = null;
-            var lastWheelTime = 0;
+            let pageScrollDragging = false;
+            let pageTrackStartY = 0;
+            let pageTrackStartScroll = 0;
+            let currentTotalPages = 166;
+            let hideTimeout = null;
+            let activeTimeout = null;
 
-            function getPagesCount() {
-                return (typeof totalPages !== 'undefined' && totalPages > 0) ? totalPages : 166;
-            }
-
-            function getBookTitle() {
-                return (typeof title !== 'undefined' && title) ? title : 'flipbook';
-            }
-
-            function readSavedPage() {
-                try {
-                    var saved = localStorage.getItem('flipbook_last_page_' + getBookTitle());
-                    var n = parseInt(saved, 10);
-                    if (!isNaN(n) && n >= 1 && n <= getPagesCount()) return n;
-                } catch (e) {}
+            function getSavedPage() {
+                const storageKey = 'flipbook_last_page_' + title;
+                const saved = localStorage.getItem(storageKey);
+                if (saved && !isNaN(saved) && saved >= 1 && saved <= currentTotalPages) {
+                    return parseInt(saved);
+                }
                 return 1;
             }
 
-            function writeSavedPage(pageNum) {
-                var n = Math.max(1, Math.min(getPagesCount(), parseInt(pageNum, 10) || 1));
-                try {
-                    localStorage.setItem('flipbook_last_page_' + getBookTitle(), n);
-                } catch (e) {}
-                return n;
+            function savePage(pageNum) {
+                const storageKey = 'flipbook_last_page_' + title;
+                localStorage.setItem(storageKey, pageNum);
             }
 
-            function createRibbonOverlay() {
+            function createScrollOverlay() {
                 if (document.getElementById('pageScrollOverlay')) return;
-                var total = getPagesCount();
-                var initialPage = readSavedPage();
 
-                var html =
-                    '<div id="pageScrollOverlay" style="position:fixed;left:50%;transform:translateX(-50%);top:0;bottom:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:1;">' +
-                        '<div class="vertical-ribbon-base" style="position:absolute;overflow:hidden;left:50%;transform:translateX(-50%);top:50%;margin-top:-42.5vh;font-size:14px;font-weight:bold;color:#fff;--r:0.8em;border-inline:0.5em solid #0000;padding:0.5em 0.2em calc(var(--r) + 0.2em);clip-path:polygon(0 0, 100% 0, 100% 100%, calc(100% - 0.5em) 100%, 50% calc(100% - var(--r)), 0.5em 100%, 0 100%);background:#7b241c url(\'https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/ribbon.png\') repeat-y center top / 100% auto;width:48px;height:85vh;display:flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow:2px 2px 8px rgba(0,0,0,0.3);z-index:9998;">' +
-                            '<span style="writing-mode:vertical-rl;text-orientation:mixed;"></span>' +
-                        '</div>' +
-                        '<div id="pageDisplayCenter" style="position:absolute;left:28px;top:calc(50% - 3px);transform:translateY(-50%);font-family:\'Georgia\',\'Times New Roman\',serif;font-size:12px;font-style:italic;color:#fff8e7;background:#5c1a14 url(\'https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/ribbon2.png\') no-repeat center / 100% 100%;padding:8px;border-radius:0 4px 4px 0;backdrop-filter:blur(4px);pointer-events:none;white-space:nowrap;z-index:10;box-shadow:2px 2px 8px rgba(0,0,0,0.3);opacity:1;letter-spacing:0.5px;">' +
-                            initialPage + ' / ' + total +
-                        '</div>' +
-                        '<div id="pageSliderContainer" style="position:relative;width:32px;height:85vh;background:transparent;touch-action:none;pointer-events:auto;cursor:grab;z-index:9999;">' +
-                            '<div style="position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;pointer-events:none;">' +
-                                '<div id="pageTrack" style="position:absolute;top:0;left:0;width:100%;height:100%;transition:none;"></div>' +
-                            '</div>' +
-                            '<div style="position:absolute;left:50%;top:50%;transform:translate(-50%, -50%);font-size:20px;width:36px;height:40px;z-index:15;pointer-events:none;display:flex;align-items:center;justify-content:center;">' +
-                                '<span style="writing-mode:vertical-rl;text-orientation:mixed;">📖</span>' +
-                            '</div>' +
-                        '</div>' +
-                    '</div>';
-
-                document.body.insertAdjacentHTML('beforeend', html);
-                positionOverlay();
-                buildNotches();
-                setTrackToPage(initialPage);
+                const overlayHTML = `
+                <div id="pageScrollOverlay" style="
+                    position: fixed;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    top: 0;
+                    bottom: 0;
+                    z-index: 9999;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    pointer-events: none;
+                    opacity: 0;
+                    transition: opacity 0.3s ease;
+                ">
+                    <div class="vertical-ribbon-base" style="
+                        position: absolute;
+                        overflow: hidden;
+                        left: 50%;
+                        transform: translateX(-50%);
+                        top: 0;
+                        bottom: 0;
+                        font-size: 14px;
+                        font-weight: bold;
+                        color: #fff;
+                        --r: 0.8em;
+                        border-inline: 0.5em solid #0000;
+                        padding: 0.5em 0.2em calc(var(--r) + 0.2em);
+                        clip-path: polygon(0 0, 100% 0, 100% 100%, calc(100% - 0.5em) 100%, 50% calc(100% - var(--r)), 0.5em 100%, 0 100%);
+                        background: url('https://raw.githubusercontent.com/igiteam/pdftoflipbook/refs/heads/main/ribbon.png') repeat-y center top / 100% auto;
+                        width: 48px;
+                        height: 85vh;
+                        max-height: 85%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        white-space: nowrap;
+                        box-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+                        z-index: 9998;
+                    ">
+                        <span style="writing-mode: vertical-rl; text-orientation: mixed;"></span>
+                    </div>
+                    
+                    <div id="pageDisplayCenter" style="
+                        position: absolute;
+                        left: 28px;
+                        top: calc(50% - 3px);
+                        transform: translateY(-50%);
+                        font-family: 'Georgia', 'Times New Roman', serif;
+                        font-size: 12px;
+                        font-weight: normal;
+                        font-style: italic;
+                        color: #fff8e7;
+                        background: url('https://raw.githubusercontent.com/igiteam/pdftoflipbook/refs/heads/main/ribbon2.png') no-repeat center / 100% 100%;
+                        padding: 8px;
+                        border-radius: 0 4px 4px 0;
+                        backdrop-filter: blur(4px);
+                        pointer-events: none;
+                        white-space: nowrap;
+                        z-index: 10;
+                        box-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+                        opacity: 0;
+                        transition: opacity 0.2s ease;
+                        letter-spacing: 0.5px;
+                    ">
+                        <span style="font-family: monospace; font-style: normal; font-weight: bold;"></span>${getSavedPage()} / ${currentTotalPages}
+                    </div>
+                    
+                    <div id="pageSliderContainer" style="
+                        position: relative;
+                        width: 32px;
+                        height: 85vh;
+                        max-height: 85%;
+                        background: transparent;
+                        touch-action: none;
+                        pointer-events: auto;
+                        cursor: grab;
+                        z-index: 9999;
+                    ">
+                        <div style="
+                            position: absolute;
+                            top: 0;
+                            left: 0;
+                            width: 100%;
+                            height: 88vh;
+                            max-height: 88%;
+                            overflow: hidden;
+                            pointer-events: none;
+                        ">
+                            <div id="pageTrack" style="
+                                position: absolute;
+                                top: 0;
+                                left: 0;
+                                width: 100%;
+                                transition: none;
+                            "></div>
+                        </div>
+                        
+                        <div style="
+                            position: absolute;
+                            left: 50%;
+                            top: 50%;
+                            transform: translate(-50%, -50%);
+                            font-size: 20px;
+                            font-weight: bold;
+                            color: #fff;
+                            --r: 0.5em;
+                            border-inline: 0.3em solid #0000;
+                            padding: 0.3em 0.15em calc(var(--r) + 0.15em);
+                            clip-path: polygon(0 0, 100% 0, 100% 100%, calc(100% - 0.3em) calc(100% - var(--r)), 50% 100%, 0.3em calc(100% - var(--r)), 0 100%);
+                            width: 36px;
+                            height: 40px;
+                            white-space: nowrap;
+                            z-index: 15;
+                            pointer-events: none;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                        ">
+                            <span style="writing-mode: vertical-rl; text-orientation: mixed;">📖</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+                document.body.insertAdjacentHTML('beforeend', overlayHTML);
+                updateOverlayPosition();
             }
 
-            function positionOverlay() {
-                var overlay = document.getElementById('pageScrollOverlay');
+            function updateOverlayPosition() {
+                const overlay = document.getElementById('pageScrollOverlay');
                 if (!overlay) return;
-                var isLandscape = window.matchMedia('(orientation: landscape)').matches;
-                var isIPad = /iPad|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document;
-                if (!isLandscape) {
-                    overlay.style.left = isIPad ? '15px' : '0px';
+
+                const isLandscape = window.matchMedia('(orientation: landscape)').matches;
+                const displayMode = isLandscape ? 'double' : 'single';
+                const isIPad = /iPad|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document;
+
+                if (displayMode === 'single') {
+                    if (isIPad) {
+                        overlay.style.left = '15px';
+                    } else {
+                        overlay.style.left = '0px';
+                    }
                     overlay.style.transform = 'translateX(0)';
                 } else {
                     overlay.style.left = '50%';
@@ -492,203 +580,116 @@
                 }
             }
 
-            function buildNotches() {
-                var track = document.getElementById('pageTrack');
-                var container = document.getElementById('pageSliderContainer');
+            function showOverlay(duration) { duration = duration || 3000; const o=document.getElementById('pageScrollOverlay'); if(o){o.style.opacity='1';if(hideTimeout)clearTimeout(hideTimeout);hideTimeout=setTimeout(function(){if(o&&!pageScrollDragging)o.style.opacity='0';},duration);} }
+            function showDisplay(duration) { duration = duration || 3000; const d=document.getElementById('pageDisplayCenter'); if(d){d.style.opacity='1';if(activeTimeout)clearTimeout(activeTimeout);activeTimeout=setTimeout(function(){if(d&&!pageScrollDragging)d.style.opacity='0';},duration);} }
+            function updatePageDisplay(pageNum) { const d=document.getElementById('pageDisplayCenter'); if(d){d.innerHTML='<span style="font-family:monospace;font-style:normal;font-weight:bold;"></span>' + pageNum + '/' + currentTotalPages; savePage(pageNum); showDisplay();} }
+
+            function createPageNotches() {
+                const track = document.getElementById('pageTrack');
+                const container = document.getElementById('pageSliderContainer');
                 if (!track || !container) return;
                 track.innerHTML = '';
-                var total = getPagesCount();
-                var notchCount = Math.min(total, 51);
-                var h = container.offsetHeight || Math.max(120, window.innerHeight * 0.85);
-                var spacing = h / Math.max(1, notchCount - 1);
-                var centerX = (container.offsetWidth || 32) / 2;
-                var centerIdx = Math.floor(notchCount / 2);
-
-                for (var i = 0; i < notchCount; i++) {
-                    var notch = document.createElement('div');
+                const notchCount = Math.min(currentTotalPages, 51);
+                const containerHeight = container.offsetHeight;
+                const notchSpacing = containerHeight / (notchCount - 1);
+                const centerX = container.offsetWidth / 2;
+                const centerY = containerHeight / 2;
+                const centerIndex = Math.floor(notchCount / 2);
+                for (let i = 0; i < notchCount; i++) {
+                    const notch = document.createElement('div');
                     notch.style.position = 'absolute';
                     notch.style.borderRadius = '1px';
                     notch.style.pointerEvents = 'none';
-                    notch.style.top = (i * spacing) + 'px';
-                    var diff = i - centerIdx;
-                    if (diff === 0) {
+                    const yPos = i * notchSpacing;
+                    const offsetFromCenter = i - centerIndex;
+                    if (offsetFromCenter === 0) {
                         notch.style.width = '22px';
                         notch.style.height = '3px';
                         notch.style.left = (centerX - 11) + 'px';
-                        notch.style.backgroundColor = 'rgba(255,215,0,0.95)';
-                        notch.style.boxShadow = '0 0 4px rgba(255,215,0,0.6)';
-                    } else if (Math.abs(diff) % 5 === 0) {
+                        notch.style.backgroundColor = 'rgba(255,215,0,0.9)';
+                        notch.style.boxShadow = '0 0 4px rgba(255,215,0,0.5)';
+                    } else if (Math.abs(offsetFromCenter) % 5 === 0) {
                         notch.style.width = '18px';
                         notch.style.height = '2px';
                         notch.style.left = (centerX - 9) + 'px';
-                        notch.style.backgroundColor = 'rgba(255,215,150,0.85)';
+                        notch.style.backgroundColor = 'rgba(255,215,150,0.8)';
                     } else {
                         notch.style.width = '10px';
                         notch.style.height = '1.5px';
                         notch.style.left = (centerX - 5) + 'px';
-                        notch.style.backgroundColor = 'rgba(255,235,200,0.65)';
+                        notch.style.backgroundColor = 'rgba(255,235,200,0.6)';
                     }
+                    notch.style.top = yPos + 'px';
                     track.appendChild(notch);
                 }
-                track.style.height = h + 'px';
+                track.style.height = containerHeight + 'px';
             }
 
-            function setTrackToPage(pageNum) {
-                var track = document.getElementById('pageTrack');
-                var container = document.getElementById('pageSliderContainer');
-                if (!track || !container) return;
-                var total = getPagesCount();
-                var clamped = Math.max(1, Math.min(total, parseInt(pageNum, 10) || 1));
-                var progress = (clamped - 1) / Math.max(1, total - 1);
-                var h = container.offsetHeight || Math.max(120, window.innerHeight * 0.85);
-                var scrollY = -(progress * h) + (h / 2);
-                track.style.transform = 'translateY(' + scrollY + 'px)';
-            }
-
-            function pageFromScroll(scrollY) {
-                var container = document.getElementById('pageSliderContainer');
-                var h = (container && container.offsetHeight) || Math.max(120, window.innerHeight * 0.85);
-                var progress = (-scrollY + (h / 2)) / h;
-                var clamped = Math.max(0, Math.min(1, progress));
-                return Math.floor(clamped * Math.max(1, getPagesCount() - 1)) + 1;
-            }
-
-            function setBadgeText(pageNum, persist) {
-                var badge = document.getElementById('pageDisplayCenter');
-                var p = persist ? writeSavedPage(pageNum) : Math.max(1, Math.min(getPagesCount(), parseInt(pageNum, 10) || 1));
-                if (badge) badge.textContent = p + ' / ' + getPagesCount();
-                return p;
-            }
-
-            function bindRibbonEvents() {
-                var container = document.getElementById('pageSliderContainer');
-                var track = document.getElementById('pageTrack');
+            function setupPageScrolling() {
+                const container = document.getElementById('pageSliderContainer');
+                const track = document.getElementById('pageTrack');
+                const overlay = document.getElementById('pageScrollOverlay');
                 if (!container || !track) return;
-
-                function beginDrag(clientY) {
-                    dragging = true;
-                    window.pageScrollDragging = true;
-                    container.style.cursor = 'grabbing';
-                    startY = clientY;
-                    var m = (track.style.transform || '').match(/translateY\(([^)]+)\)/);
-                    startScroll = m ? (parseFloat(m[1]) || 0) : 0;
-                    setBadgeText(pageFromScroll(startScroll), false);
-                }
-
-                function moveDrag(clientY) {
-                    if (!dragging) return;
-                    var nextScroll = startScroll + (clientY - startY);
-                    track.style.transform = 'translateY(' + nextScroll + 'px)';
-                    var p = pageFromScroll(nextScroll);
-                    setBadgeText(p, false);
-                    if (typeof safeTurnPage === 'function') safeTurnPage(p);
-                }
-
-                function endDrag() {
-                    if (!dragging) return;
-                    dragging = false;
-                    window.pageScrollDragging = false;
-                    container.style.cursor = 'grab';
-                    var m = (track.style.transform || '').match(/translateY\(([^)]+)\)/);
-                    var scroll = m ? (parseFloat(m[1]) || 0) : 0;
-                    var p = pageFromScroll(scroll);
-                    setTrackToPage(p);
-                    setBadgeText(p, true);
-                    if (typeof safeTurnPage === 'function') safeTurnPage(p);
-                }
-
-                container.addEventListener('mousedown', function (e) {
-                    e.preventDefault();
-                    beginDrag(e.clientY);
-                });
-                document.addEventListener('mousemove', function (e) {
-                    if (!dragging) return;
-                    e.preventDefault();
-                    moveDrag(e.clientY);
-                });
-                document.addEventListener('mouseup', endDrag);
-
-                container.addEventListener('touchstart', function (e) {
-                    if (!e.touches.length) return;
-                    e.preventDefault();
-                    beginDrag(e.touches[0].clientY);
-                }, { passive: false });
-                container.addEventListener('touchmove', function (e) {
-                    if (!dragging || !e.touches.length) return;
-                    e.preventDefault();
-                    moveDrag(e.touches[0].clientY);
-                }, { passive: false });
-                container.addEventListener('touchend', function (e) {
-                    if (dragging) {
-                        e.preventDefault();
-                        endDrag();
-                    }
-                }, { passive: false });
-
-                window.addEventListener('wheel', function (e) {
-                    if (window.pageScrollDragging || e.ctrlKey) return;
-                    var now = Date.now();
-                    if (now - lastWheelTime < 80) return;
-                    lastWheelTime = now;
-                    e.preventDefault();
-
-                    var h = container.offsetHeight || Math.max(120, window.innerHeight * 0.85);
-                    var m = (track.style.transform || '').match(/translateY\(([^)]+)\)/);
-                    var currentScroll = m ? (parseFloat(m[1]) || 0) : 0;
-                    var nextScroll = Math.max(-(h / 2), Math.min(h / 2, currentScroll + (e.deltaY * 1.5)));
-                    track.style.transform = 'translateY(' + nextScroll + 'px)';
-                    var p = pageFromScroll(nextScroll);
-                    setBadgeText(p, false);
-                    if (typeof safeTurnPage === 'function') safeTurnPage(p);
-
-                    if (wheelTimeout) clearTimeout(wheelTimeout);
-                    wheelTimeout = setTimeout(function () {
-                        var m2 = (track.style.transform || '').match(/translateY\(([^)]+)\)/);
-                        var finalScroll = m2 ? (parseFloat(m2[1]) || 0) : 0;
-                        var finalPage = pageFromScroll(finalScroll);
-                        setTrackToPage(finalPage);
-                        setBadgeText(finalPage, true);
-                        if (typeof safeTurnPage === 'function') safeTurnPage(finalPage);
-                    }, 120);
-                }, { passive: false });
-
-                window.addEventListener('flipbook:pagechange', function (e) {
-                    if (!dragging && e.detail && e.detail.page) {
-                        setTrackToPage(e.detail.page);
-                        setBadgeText(e.detail.page, false);
-                    }
-                });
-
-                window.addEventListener('resize', function () {
-                    positionOverlay();
-                    buildNotches();
-                    setTrackToPage(readSavedPage());
-                });
-
-                window.addEventListener('orientationchange', function () {
-                    setTimeout(function () {
-                        positionOverlay();
-                        buildNotches();
-                        setTrackToPage(readSavedPage());
-                    }, 180);
-                });
+                function getPageFromScroll(scrollY) { const containerHeight=container.offsetHeight,centerY=containerHeight/2,progress=(-scrollY+centerY)/containerHeight,clamped=Math.max(0,Math.min(1,progress)); return Math.floor(clamped*(currentTotalPages-1))+1; }
+                function updatePageFromScroll(scrollY) { if(!pageScrollDragging)return; const pageNum=getPageFromScroll(scrollY); updatePageDisplay(pageNum); const $magazine=$('#magazine'); if($magazine&&$magazine.turn)$magazine.turn('page',pageNum); }
+                function setTrackPosition(pageNum) { if(!track||!container)return; const progress=(pageNum-1)/(currentTotalPages-1),containerHeight=container.offsetHeight,centerY=containerHeight/2,scrollY=-(progress*containerHeight)+centerY; track.style.transform='translateY('+scrollY+'px)'; }
+                function startDrag(){ pageScrollDragging=true; showOverlay(2000); container.style.cursor='grabbing'; if(hideTimeout)clearTimeout(hideTimeout); if(activeTimeout)clearTimeout(activeTimeout); }
+                function endDrag(){ pageScrollDragging=false; container.style.cursor='grab'; const scroll=parseFloat((track.style.transform||'').match(/translateY\(([^)]+)/)?.[1]||0),pageNum=getPageFromScroll(scroll); setTrackPosition(pageNum); updatePageDisplay(pageNum); if(hideTimeout)clearTimeout(hideTimeout); hideTimeout=setTimeout(function(){ const o=document.getElementById('pageScrollOverlay'); if(o&&!pageScrollDragging)o.style.opacity='0'; },2000); if(activeTimeout)clearTimeout(activeTimeout); activeTimeout=setTimeout(function(){ const d=document.getElementById('pageDisplayCenter'); if(d&&!pageScrollDragging)d.style.opacity='0'; },2000); }
+                container.addEventListener('mousedown',function(e){ e.preventDefault(); startDrag(); pageTrackStartY=e.clientY; const transform=track.style.transform; pageTrackStartScroll=transform&&transform.includes('translateY')?parseFloat(transform.match(/translateY\(([^)]+)/)[1]):0; updatePageDisplay(getPageFromScroll(pageTrackStartScroll)); });
+                document.addEventListener('mousemove',function(e){ if(!pageScrollDragging)return; e.preventDefault(); const delta=e.clientY-pageTrackStartY,newScroll=pageTrackStartScroll+delta; track.style.transform='translateY('+newScroll+'px)'; updatePageFromScroll(newScroll); });
+                document.addEventListener('mouseup',function(){ if(pageScrollDragging)endDrag(); });
+                container.addEventListener('touchstart',function(e){ e.preventDefault(); startDrag(); pageTrackStartY=e.touches[0].clientY; const transform=track.style.transform; pageTrackStartScroll=transform&&transform.includes('translateY')?parseFloat(transform.match(/translateY\(([^)]+)/)[1]):0; updatePageDisplay(getPageFromScroll(pageTrackStartScroll)); },{passive:false});
+                container.addEventListener('touchmove',function(e){ if(!pageScrollDragging)return; e.preventDefault(); const delta=e.touches[0].clientY-pageTrackStartY,newScroll=pageTrackStartScroll+delta; track.style.transform='translateY('+newScroll+'px)'; updatePageFromScroll(newScroll); },{passive:false});
+                container.addEventListener('touchend',function(e){ if(pageScrollDragging)endDrag(); e.preventDefault(); });
+                const $magazine=$('#magazine'); if($magazine&&$magazine.turn){ $magazine.bind('turned',function(e,page){ if(!pageScrollDragging){ setTrackPosition(page); updatePageDisplay(page); } }); }
+                const savedPage=getSavedPage();
+                setTimeout(function(){ createPageNotches(); setTrackPosition(savedPage); updatePageDisplay(savedPage); if(overlay)overlay.style.opacity='1'; showOverlay(3000); showDisplay(3000); },100);
+                setTimeout(function(){ const $magazine=$('#magazine'); if($magazine&&$magazine.turn)$magazine.turn('page',savedPage); },300);
             }
 
-            function initRibbon() {
-                if (!document.body) {
-                    setTimeout(initRibbon, 50);
-                    return;
-                }
-                createRibbonOverlay();
-                bindRibbonEvents();
+            function init(){
+                createScrollOverlay();
+                let attempts=0;
+                const interval=setInterval(function(){ attempts++; const $magazine=$('#magazine'); if(($magazine&&$magazine.turn&&typeof $magazine.turn('page')!=='undefined')||attempts>40){ clearInterval(interval); setTimeout(setupPageScrolling,200); } },100);
             }
-
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', initRibbon, { once: true });
-            } else {
-                initRibbon();
+            if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
+        })();
+    </script>
+    <script>
+        (function fixiOSHeight() {
+            if(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){
+                function adjustHeight(){ const vh=window.visualViewport?window.visualViewport.height:window.innerHeight; const magazine=document.getElementById('magazine'); if(magazine){ magazine.style.height=vh+'px'; magazine.style.top='0'; magazine.style.position='absolute'; } document.body.style.margin='0'; document.body.style.padding='0'; document.body.style.top='0'; document.body.style.position='fixed'; document.documentElement.style.margin='0'; document.documentElement.style.padding='0'; document.documentElement.style.top='0'; const slider=document.getElementById('pageSliderContainer'),ribbon=document.querySelector('.vertical-ribbon-base'),overlay=document.getElementById('pageScrollOverlay'); if(slider){ slider.style.height=(vh*0.85)+'px'; slider.style.maxHeight=(vh*0.85)+'px'; slider.style.top='auto'; slider.style.bottom='auto'; } if(ribbon){ ribbon.style.height=(vh*0.85)+'px'; ribbon.style.maxHeight=(vh*0.85)+'px'; } if(overlay){ overlay.style.top='0'; overlay.style.bottom='0'; } setTimeout(function(){ if(typeof createPageNotches==='function')createPageNotches(); if(typeof setTrackPosition==='function'&&window.currentPageNumber)setTrackPosition(window.currentPageNumber); },50); }
+                adjustHeight(); window.visualViewport?.addEventListener('resize',adjustHeight); window.addEventListener('resize',adjustHeight); window.addEventListener('orientationchange',function(){ setTimeout(adjustHeight,50); }); setTimeout(adjustHeight,100);
             }
         })();
+    </script>
+    <script>
+        (function(){
+            let wheelTimeout=null,lastScrollTime=0,isScrolling=false; const scrollThrottle=80;
+            function getPageFromScroll(scrollY){ const container=document.getElementById('pageSliderContainer'); if(!container)return 1; const containerHeight=container.offsetHeight,centerY=containerHeight/2,progress=(-scrollY+centerY)/containerHeight,clamped=Math.max(0,Math.min(1,progress)); return Math.floor(clamped*(166-1))+1; }
+            function setTrackPosition(pageNum){ const track=document.getElementById('pageTrack'),container=document.getElementById('pageSliderContainer'); if(!track||!container)return; const progress=(pageNum-1)/(166-1),containerHeight=container.offsetHeight,centerY=containerHeight/2,scrollY=-(progress*containerHeight)+centerY; track.style.transform='translateY('+scrollY+'px)'; }
+            function updatePageDisplayWithoutSave(pageNum){ const display=document.getElementById('pageDisplayCenter'); if(display){ display.innerHTML='<span style="font-family:monospace;font-style:normal;font-weight:bold;"></span>' + pageNum + '/' + 166; } }
+            function savePageAndUpdateDisplay(pageNum){ const display=document.getElementById('pageDisplayCenter'); if(display){ display.innerHTML='<span style="font-family:monospace;font-style:normal;font-weight:bold;"></span>' + pageNum + '/' + 166; localStorage.setItem('flipbook_last_page_'+title,pageNum); } }
+            function handleWheel(e){ if(window.pageScrollDragging)return; const container=document.getElementById('pageSliderContainer'),track=document.getElementById('pageTrack'); if(!container||!track)return; const now=Date.now(); if(now-lastScrollTime<scrollThrottle)return; lastScrollTime=now; e.preventDefault(); const overlay=document.getElementById('pageScrollOverlay'),display=document.getElementById('pageDisplayCenter'); if(overlay)overlay.style.opacity='1'; if(display)display.style.opacity='1'; if(window.wheelHideTimeout)clearTimeout(window.wheelHideTimeout); if(window.wheelDisplayTimeout)clearTimeout(window.wheelDisplayTimeout); window.wheelHideTimeout=setTimeout(function(){ if(overlay&&!window.pageScrollDragging&&!isScrolling)overlay.style.opacity='0'; },1500); window.wheelDisplayTimeout=setTimeout(function(){ if(display&&!window.pageScrollDragging&&!isScrolling)display.style.opacity='0'; },1500); const currentScroll=parseFloat((track.style.transform||'').match(/translateY\(([^)]+)/)?.[1]||0),sensitivity=1.5,delta=e.deltaY*sensitivity; let newScroll=currentScroll+delta; const containerHeight=container.offsetHeight,centerY=containerHeight/2,minScroll=-centerY,maxScroll=containerHeight-centerY; newScroll=Math.max(minScroll,Math.min(maxScroll,newScroll)); track.style.transform='translateY('+newScroll+'px)'; const pageNum=getPageFromScroll(newScroll); updatePageDisplayWithoutSave(pageNum); const $magazine=$('#magazine'); if($magazine&&$magazine.turn)$magazine.turn('page',pageNum); if(wheelTimeout)clearTimeout(wheelTimeout); wheelTimeout=setTimeout(function(){ isScrolling=true; const finalScroll=parseFloat((track.style.transform||'').match(/translateY\(([^)]+)/)?.[1]||0),finalPage=getPageFromScroll(finalScroll); setTrackPosition(finalPage); savePageAndUpdateDisplay(finalPage); const $magazine=$('#magazine'); if($magazine&&$magazine.turn)$magazine.turn('page',finalPage); setTimeout(function(){ isScrolling=false; },200); },100); }
+            function initWheelScrolling(){ window.currentTotalPages=166; window.pageScrollDragging=false; window.addEventListener('wheel',handleWheel,{passive:false}); }
+            if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initWheelScrolling); else initWheelScrolling();
+        })();
+    </script>
+    <script>
+        // Prevent iOS swipe back gesture
+        document.addEventListener('touchstart', function(e) {
+            if (e.touches.length === 1 && e.touches[0].clientX < 20) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+
+        // Also prevent it on the magazine
+        $('#magazine').on('touchstart', function(e) {
+            if (e.originalEvent.touches.length === 1 && e.originalEvent.touches[0].clientX < 20) {
+                e.preventDefault();
+                return false;
+            }
+        });
     </script>
 </body>
 </html>
