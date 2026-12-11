@@ -1,4 +1,18 @@
 {
+  "675e1e72cc8cd5588c246050cb9d2273": {
+    "id": "675e1e72cc8cd5588c246050cb9d2273",
+    "title": "Warner_Bros_100_Years_of_Storytelling",
+    "display_title": "Warner Bros 100 Years of Storytelling",
+    "source_url": "https://archive.org/download/filmschool_202612/Warner%20Bros%20100%20Years%20of%20Storytelling%20.pdf",
+    "format": "pdf",
+    "stage": "rendering",
+    "status": "in_progress",
+    "message": "Rendering page 90 of 845",
+    "percent": 18,
+    "current_page": 90,
+    "total_pages": 845,
+    "updated_at": "2026-12-11T20:51:13.104148+00:00"
+  },
   "319964a8295faa356503736e52137c95": {
     "id": "319964a8295faa356503736e52137c95",
     "title": "Barthes_Roland_Mythologies_EN_1972",

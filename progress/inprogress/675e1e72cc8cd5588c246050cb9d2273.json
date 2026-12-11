@@ -1,14 +1,14 @@
 {
   "id": "675e1e72cc8cd5588c246050cb9d2273",
-  "title": "Warner Bros 100 Years of Storytelling",
+  "title": "Warner_Bros_100_Years_of_Storytelling",
   "display_title": "Warner Bros 100 Years of Storytelling",
   "source_url": "https://archive.org/download/filmschool_202612/Warner%20Bros%20100%20Years%20of%20Storytelling%20.pdf",
   "format": "pdf",
-  "stage": "queued",
+  "stage": "rendering",
   "status": "in_progress",
-  "message": "Queued \u2014 preparing runner environment...",
-  "percent": 2,
-  "current_page": 0,
-  "total_pages": 0,
-  "updated_at": "2026-12-11T20:50:18.481858+00:00"
+  "message": "Rendering page 90 of 845",
+  "percent": 18,
+  "current_page": 90,
+  "total_pages": 845,
+  "updated_at": "2026-12-11T20:51:13.104148+00:00"
 }
