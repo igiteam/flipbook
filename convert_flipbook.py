@@ -32,11 +32,13 @@ DEFAULT_ICON_SVG = (
 DEFAULT_RAW_DIR = "raw_flipbooks"
 DEFAULT_HTML_PROXY = "https://html.macosxjs.com/?"
 JQUERY_FALLBACK_URLS = [
+    "https://raw.githubusercontent.com/igiteam/pdftoflipbook/refs/heads/main/jquery-1.12.4.min.js",
     "https://cdn.jsdelivr.net/gh/igiteam/flipbook@main/jquery-1.12.4.min.js",
     "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/jquery-1.12.4.min.js",
     "jquery-1.12.4.min.js",
 ]
 TURN_FALLBACK_URLS = [
+    "https://raw.githubusercontent.com/igiteam/pdftoflipbook/refs/heads/main/magazine_turn.js",
     "https://cdn.jsdelivr.net/gh/igiteam/flipbook@main/magazine_turn.js",
     "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/magazine_turn.js",
     "magazine_turn.js",
@@ -536,7 +538,7 @@ def generate_flipbook_html(
     domain: str,
     html_url: str = "",
 ) -> str:
-    """Flipbook HTML matching the PC_Zone layout/engine with background-image pages and local/remote script fallback."""
+    """Flipbook HTML matching the PC_Zone layout/engine with background-image pages and safe $ guards."""
     safe_title = title.replace("'", "\\'").replace('"', '\\"')
     icon_url = thumbnail_url or DEFAULT_ICON_SVG
     page_count_num = max(1, int(page_count or 1))
@@ -580,6 +582,8 @@ def generate_flipbook_html(
 
     <meta property="og:locale" content="en_US">
     <title>{safe_title} - FlipBook</title>
+    <script type="text/javascript" src="https://raw.githubusercontent.com/igiteam/pdftoflipbook/refs/heads/main/jquery-1.12.4.min.js"></script>
+    <script type="text/javascript" src="https://raw.githubusercontent.com/igiteam/pdftoflipbook/refs/heads/main/magazine_turn.js"></script>
     <style>
         *, *::before, *::after {{
             margin: 0;
@@ -741,6 +745,13 @@ def generate_flipbook_html(
         let loadingPages = new Set();
         let preloadQueue = [];
 
+        function getJQ() {{
+            var jq = window.jQuery || window.$;
+            if (jq && !window.jQuery) window.jQuery = jq;
+            if (jq && !window.$) window.$ = jq;
+            return jq || null;
+        }}
+
         function getSavedPage() {{
             const storageKey = 'flipbook_last_page_' + title;
             try {{
@@ -760,7 +771,10 @@ def generate_flipbook_html(
         }}
 
         function createMagazine() {{
+            var $ = getJQ();
+            if (!$) return;
             const magazine = $('#magazine');
+            if (!magazine.length) return;
             magazine.empty();
             for (let i = 1; i <= totalPages; i++) {{
                 const pageDiv = $('<div>')
@@ -777,8 +791,9 @@ def generate_flipbook_html(
                     resolve();
                     return;
                 }}
-                const pageDiv = $('.turn-page[data-page="' + pageNum + '"]');
-                if (!pageDiv.length) {{
+                var $ = getJQ();
+                const pageDiv = $ ? $('.turn-page[data-page="' + pageNum + '"]') : null;
+                if (!pageDiv || !pageDiv.length) {{
                     resolve();
                     return;
                 }}
@@ -836,7 +851,8 @@ def generate_flipbook_html(
         }}
 
         function initFlipBook() {{
-            if (!window.jQuery || !window.jQuery.fn || typeof window.jQuery.fn.turn !== 'function') return;
+            var $ = getJQ();
+            if (!$ || !$.fn || typeof $.fn.turn !== 'function') return;
             if (isRebuilding) return;
             isRebuilding = true;
             const isLandscape = window.matchMedia('(orientation: landscape)').matches;
@@ -849,10 +865,15 @@ def generate_flipbook_html(
                 try {{ $('#magazine').turn('destroy'); }} catch (e) {{ console.log('Destroy error:', e); }}
             }}
             setTimeout(() => {{
+                var $jq = getJQ();
+                if (!$jq || !$jq.fn || typeof $jq.fn.turn !== 'function') {{
+                    isRebuilding = false;
+                    return;
+                }}
                 $('#magazine').turn({{
                     display: displayMode,
                     acceleration: true,
-                    gradients: !$.isTouch,
+                    gradients: !$jq.isTouch,
                     elevation: 50,
                     duration: 400,
                     page: pageToRestore,
@@ -863,15 +884,15 @@ def generate_flipbook_html(
                         turned: function (e, page) {{
                             currentPageNumber = page;
                             savePage(page);
-                            const currentDisplayMode = $(this).turn('display');
-                            const visiblePages = $(this).turn('view');
+                            const currentDisplayMode = $jq(this).turn('display');
+                            const visiblePages = $jq(this).turn('view');
                             visiblePages.forEach(pageNum => {{ if (pageNum > 0 && pageNum <= totalPages) loadPageImage(pageNum); }});
                             preloadNearbyPages(page, currentDisplayMode);
                         }},
                         first: function () {{
-                            const firstPages = $(this).turn('view');
+                            const firstPages = $jq(this).turn('view');
                             firstPages.forEach(pageNum => {{ if (pageNum > 0 && pageNum <= totalPages) loadPageImage(pageNum); }});
-                            const currentDisplayMode = $(this).turn('display');
+                            const currentDisplayMode = $jq(this).turn('display');
                             preloadNearbyPages(pageToRestore, currentDisplayMode);
                         }},
                         missing: function (e, pages) {{
@@ -929,12 +950,13 @@ def generate_flipbook_html(
             currentPageNumber = getSavedPage();
 
             await loadScriptWithFallback(JQUERY_URLS, function () {{
-                return Boolean(window.jQuery);
+                return Boolean(getJQ());
             }});
-            if (window.jQuery && !window.$) window.$ = window.jQuery;
+            getJQ();
 
             await loadScriptWithFallback(TURN_URLS, function () {{
-                return Boolean(window.jQuery && window.jQuery.fn && typeof window.jQuery.fn.turn === 'function');
+                var jq = getJQ();
+                return Boolean(jq && jq.fn && typeof jq.fn.turn === 'function');
             }});
 
             createMagazine();
@@ -942,13 +964,16 @@ def generate_flipbook_html(
             initFlipBook();
         }}
 
-        $(window).ready(function () {{ bootFlipbookEngine(); }});
-        if (document.readyState !== 'loading') {{
+        if (document.readyState === 'loading') {{
+            document.addEventListener('DOMContentLoaded', bootFlipbookEngine, {{ once: true }});
+            window.addEventListener('load', bootFlipbookEngine, {{ once: true }});
+        }} else {{
             bootFlipbookEngine();
         }}
 
-        $(window).on('orientationchange', function () {{
-            if (turnInstance) {{
+        window.addEventListener('orientationchange', function () {{
+            var $ = getJQ();
+            if (turnInstance && $) {{
                 try {{
                     const currentView = turnInstance.turn('view');
                     if (currentView && currentView.length) currentPageNumber = currentView[0] || currentPageNumber;
@@ -965,10 +990,11 @@ def generate_flipbook_html(
         }});
 
         let resizeTimer;
-        $(window).on('resize', function () {{
+        window.addEventListener('resize', function () {{
+            var $ = getJQ();
             clearTimeout(resizeTimer);
             resizeTimer = setTimeout(() => {{
-                if (turnInstance) {{
+                if (turnInstance && $) {{
                     try {{
                         const currentView = turnInstance.turn('view');
                         if (currentView && currentView.length) currentPageNumber = currentView[0] || currentPageNumber;
@@ -991,28 +1017,33 @@ def generate_flipbook_html(
             }}, 200);
         }});
 
-        $(window).bind('keydown', function (e) {{
+        window.addEventListener('keydown', function (e) {{
+            var $ = getJQ();
+            if (!$ || !turnInstance || !$.fn || typeof turnInstance.turn !== 'function') return;
             if (e.keyCode == 37) {{ $('#magazine').turn('previous'); e.preventDefault(); }}
             else if (e.keyCode == 39) {{ $('#magazine').turn('next'); e.preventDefault(); }}
         }});
 
-        document.body.addEventListener('touchmove', function (e) {{
-            if (e.target === document.body || e.target === document.documentElement) e.preventDefault();
-        }}, {{ passive: false }});
+        if (document.body) {{
+            document.body.addEventListener('touchmove', function (e) {{
+                if (e.target === document.body || e.target === document.documentElement) e.preventDefault();
+            }}, {{ passive: false }});
 
-        document.body.addEventListener('touchend', function () {{
-            setTimeout(() => {{
-                if (turnInstance) {{
-                    try {{
-                        const currentView = turnInstance.turn('view');
-                        if (currentView && currentView.length) {{
-                            currentPageNumber = currentView[0] || currentPageNumber;
-                            savePage(currentPageNumber);
-                        }}
-                    }} catch (e) {{ }}
-                }}
-            }}, 100);
-        }});
+            document.body.addEventListener('touchend', function () {{
+                var $ = getJQ();
+                setTimeout(() => {{
+                    if (turnInstance && $) {{
+                        try {{
+                            const currentView = turnInstance.turn('view');
+                            if (currentView && currentView.length) {{
+                                currentPageNumber = currentView[0] || currentPageNumber;
+                                savePage(currentPageNumber);
+                            }}
+                        }} catch (e) {{ }}
+                    }}
+                }}, 100);
+            }});
+        }}
 
         console.log('Flip book initialized with ' + totalPages + ' pages (aggressive preloading enabled)');
         console.log('Next page is preloaded before you flip for smooth transitions');
@@ -1026,6 +1057,10 @@ def generate_flipbook_html(
             let currentTotalPages = {page_count_num};
             let hideTimeout = null;
             let activeTimeout = null;
+
+            function getJQ() {{
+                return window.jQuery || window.$ || null;
+            }}
 
             function getSavedPage() {{
                 const storageKey = 'flipbook_last_page_' + title;
@@ -1239,12 +1274,13 @@ def generate_flipbook_html(
             }}
 
             function setupPageScrolling() {{
+                var $ = getJQ();
                 const container = document.getElementById('pageSliderContainer');
                 const track = document.getElementById('pageTrack');
                 const overlay = document.getElementById('pageScrollOverlay');
                 if (!container || !track) return;
                 function getPageFromScroll(scrollY) {{ const containerHeight=container.offsetHeight,centerY=containerHeight/2,progress=(-scrollY+centerY)/containerHeight,clamped=Math.max(0,Math.min(1,progress)); return Math.floor(clamped*(currentTotalPages-1))+1; }}
-                function updatePageFromScroll(scrollY) {{ if(!pageScrollDragging)return; const pageNum=getPageFromScroll(scrollY); updatePageDisplay(pageNum); const $magazine=$('#magazine'); if($magazine&&$magazine.turn)$magazine.turn('page',pageNum); }}
+                function updatePageFromScroll(scrollY) {{ if(!pageScrollDragging)return; const pageNum=getPageFromScroll(scrollY); updatePageDisplay(pageNum); const jq=getJQ(); const $magazine=jq?jq('#magazine'):null; if($magazine&&$magazine.turn)$magazine.turn('page',pageNum); }}
                 function setTrackPosition(pageNum) {{ if(!track||!container)return; const progress=(pageNum-1)/(currentTotalPages-1),containerHeight=container.offsetHeight,centerY=containerHeight/2,scrollY=-(progress*containerHeight)+centerY; track.style.transform='translateY('+scrollY+'px)'; }}
                 function startDrag(){{ pageScrollDragging=true; showOverlay(2000); container.style.cursor='grabbing'; if(hideTimeout)clearTimeout(hideTimeout); if(activeTimeout)clearTimeout(activeTimeout); }}
                 function endDrag(){{ pageScrollDragging=false; container.style.cursor='grab'; const scroll=parseFloat((track.style.transform||'').match(/translateY\\(([^)]+)/)?.[1]||0),pageNum=getPageFromScroll(scroll); setTrackPosition(pageNum); updatePageDisplay(pageNum); if(hideTimeout)clearTimeout(hideTimeout); hideTimeout=setTimeout(function(){{ const o=document.getElementById('pageScrollOverlay'); if(o&&!pageScrollDragging)o.style.opacity='0'; }},2000); if(activeTimeout)clearTimeout(activeTimeout); activeTimeout=setTimeout(function(){{ const d=document.getElementById('pageDisplayCenter'); if(d&&!pageScrollDragging)d.style.opacity='0'; }},2000); }}
@@ -1254,16 +1290,16 @@ def generate_flipbook_html(
                 container.addEventListener('touchstart',function(e){{ e.preventDefault(); startDrag(); pageTrackStartY=e.touches[0].clientY; const transform=track.style.transform; pageTrackStartScroll=transform&&transform.includes('translateY')?parseFloat(transform.match(/translateY\\(([^)]+)/)[1]):0; updatePageDisplay(getPageFromScroll(pageTrackStartScroll)); }},{{passive:false}});
                 container.addEventListener('touchmove',function(e){{ e.preventDefault(); if(!pageScrollDragging)return; const delta=e.touches[0].clientY-pageTrackStartY,newScroll=pageTrackStartScroll+delta; track.style.transform='translateY('+newScroll+'px)'; updatePageFromScroll(newScroll); }},{{passive:false}});
                 container.addEventListener('touchend',function(e){{ if(pageScrollDragging)endDrag(); e.preventDefault(); }});
-                const $magazine=$('#magazine'); if($magazine&&$magazine.turn){{ $magazine.bind('turned',function(e,page){{ if(!pageScrollDragging){{ setTrackPosition(page); updatePageDisplay(page); }} }}); }}
+                const $magazine=$?$ ('#magazine'):null; if($magazine&&$magazine.turn){{ $magazine.bind('turned',function(e,page){{ if(!pageScrollDragging){{ setTrackPosition(page); updatePageDisplay(page); }} }}); }}
                 const savedPage=getSavedPage();
                 setTimeout(function(){{ createPageNotches(); setTrackPosition(savedPage); updatePageDisplay(savedPage); if(overlay)overlay.style.opacity='1'; showOverlay(3000); showDisplay(3000); }},100);
-                setTimeout(function(){{ const $magazine=$('#magazine'); if($magazine&&$magazine.turn)$magazine.turn('page',savedPage); }},300);
+                setTimeout(function(){{ const jq=getJQ(); const $mag=jq?jq('#magazine'):null; if($mag&&$mag.turn)$mag.turn('page',savedPage); }},300);
             }}
 
             function init(){{
                 createScrollOverlay();
                 let attempts=0;
-                const interval=setInterval(function(){{ attempts++; const $magazine=$('#magazine'); if(($magazine&&$magazine.turn&&typeof $magazine.turn('page')!=='undefined')||attempts>40){{ clearInterval(interval); setTimeout(setupPageScrolling,200); }} }},100);
+                const interval=setInterval(function(){{ attempts++; const jq=getJQ(); const $magazine=jq?jq('#magazine'):null; if(($magazine&&$magazine.turn&&typeof $magazine.turn('page')!=='undefined')||attempts>40){{ clearInterval(interval); setTimeout(setupPageScrolling,200); }} }},100);
             }}
             if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
         }})();
@@ -1279,11 +1315,12 @@ def generate_flipbook_html(
     <script>
         (function(){{
             let wheelTimeout=null,lastScrollTime=0,isScrolling=false; const scrollThrottle=80;
+            function getJQ(){{ return window.jQuery||window.$||null; }}
             function getPageFromScroll(scrollY){{ const container=document.getElementById('pageSliderContainer'); if(!container)return 1; const containerHeight=container.offsetHeight,centerY=containerHeight/2,progress=(-scrollY+centerY)/containerHeight,clamped=Math.max(0,Math.min(1,progress)); return Math.floor(clamped*({page_count_num}-1))+1; }}
             function setTrackPosition(pageNum){{ const track=document.getElementById('pageTrack'),container=document.getElementById('pageSliderContainer'); if(!track||!container)return; const progress=(pageNum-1)/({page_count_num}-1),containerHeight=container.offsetHeight,centerY=containerHeight/2,scrollY=-(progress*containerHeight)+centerY; track.style.transform='translateY('+scrollY+'px)'; }}
             function updatePageDisplayWithoutSave(pageNum){{ const display=document.getElementById('pageDisplayCenter'); if(display){{ display.innerHTML='<span style="font-family:monospace;font-style:normal;font-weight:bold;"></span>' + pageNum + '/' + {page_count_num}; }} }}
             function savePageAndUpdateDisplay(pageNum){{ const display=document.getElementById('pageDisplayCenter'); if(display){{ display.innerHTML='<span style="font-family:monospace;font-style:normal;font-weight:bold;"></span>' + pageNum + '/' + {page_count_num}; localStorage.setItem('flipbook_last_page_'+title,pageNum); }} }}
-            function handleWheel(e){{ if(window.pageScrollDragging)return; const container=document.getElementById('pageSliderContainer'),track=document.getElementById('pageTrack'); if(!container||!track)return; const now=Date.now(); if(now-lastScrollTime<scrollThrottle)return; lastScrollTime=now; e.preventDefault(); const overlay=document.getElementById('pageScrollOverlay'),display=document.getElementById('pageDisplayCenter'); if(overlay)overlay.style.opacity='1'; if(display)display.style.opacity='1'; if(window.wheelHideTimeout)clearTimeout(window.wheelHideTimeout); if(window.wheelDisplayTimeout)clearTimeout(window.wheelDisplayTimeout); window.wheelHideTimeout=setTimeout(function(){{ if(overlay&&!window.pageScrollDragging&&!isScrolling)overlay.style.opacity='0'; }},1500); window.wheelDisplayTimeout=setTimeout(function(){{ if(display&&!window.pageScrollDragging&&!isScrolling)display.style.opacity='0'; }},1500); const currentScroll=parseFloat((track.style.transform||'').match(/translateY\\(([^)]+)/)?.[1]||0),sensitivity=1.5,delta=e.deltaY*sensitivity; let newScroll=currentScroll+delta; const containerHeight=container.offsetHeight,centerY=containerHeight/2,minScroll=-centerY,maxScroll=containerHeight-centerY; newScroll=Math.max(minScroll,Math.min(maxScroll,newScroll)); track.style.transform='translateY('+newScroll+'px)'; const pageNum=getPageFromScroll(newScroll); updatePageDisplayWithoutSave(pageNum); const $magazine=$('#magazine'); if($magazine&&$magazine.turn)$magazine.turn('page',pageNum); if(wheelTimeout)clearTimeout(wheelTimeout); wheelTimeout=setTimeout(function(){{ isScrolling=true; const finalScroll=parseFloat((track.style.transform||'').match(/translateY\\(([^)]+)/)?.[1]||0),finalPage=getPageFromScroll(finalScroll); setTrackPosition(finalPage); savePageAndUpdateDisplay(finalPage); const $magazine=$('#magazine'); if($magazine&&$magazine.turn)$magazine.turn('page',finalPage); setTimeout(function(){{ isScrolling=false; }},200); }},100); }}
+            function handleWheel(e){{ if(window.pageScrollDragging)return; const container=document.getElementById('pageSliderContainer'),track=document.getElementById('pageTrack'); if(!container||!track)return; const now=Date.now(); if(now-lastScrollTime<scrollThrottle)return; lastScrollTime=now; e.preventDefault(); const overlay=document.getElementById('pageScrollOverlay'),display=document.getElementById('pageDisplayCenter'); if(overlay)overlay.style.opacity='1'; if(display)display.style.opacity='1'; if(window.wheelHideTimeout)clearTimeout(window.wheelHideTimeout); if(window.wheelDisplayTimeout)clearTimeout(window.wheelDisplayTimeout); window.wheelHideTimeout=setTimeout(function(){{ if(overlay&&!window.pageScrollDragging&&!isScrolling)overlay.style.opacity='0'; }},1500); window.wheelDisplayTimeout=setTimeout(function(){{ if(display&&!window.pageScrollDragging&&!isScrolling)display.style.opacity='0'; }},1500); const currentScroll=parseFloat((track.style.transform||'').match(/translateY\\(([^)]+)/)?.[1]||0),sensitivity=1.5,delta=e.deltaY*sensitivity; let newScroll=currentScroll+delta; const containerHeight=container.offsetHeight,centerY=containerHeight/2,minScroll=-centerY,maxScroll=containerHeight-centerY; newScroll=Math.max(minScroll,Math.min(maxScroll,newScroll)); track.style.transform='translateY('+newScroll+'px)'; const pageNum=getPageFromScroll(newScroll); updatePageDisplayWithoutSave(pageNum); const jq=getJQ(); const $magazine=jq?jq('#magazine'):null; if($magazine&&$magazine.turn)$magazine.turn('page',pageNum); if(wheelTimeout)clearTimeout(wheelTimeout); wheelTimeout=setTimeout(function(){{ isScrolling=true; const finalScroll=parseFloat((track.style.transform||'').match(/translateY\\(([^)]+)/)?.[1]||0),finalPage=getPageFromScroll(finalScroll); setTrackPosition(finalPage); savePageAndUpdateDisplay(finalPage); const jq2=getJQ(); const $mag2=jq2?jq2('#magazine'):null; if($mag2&&$mag2.turn)$mag2.turn('page',finalPage); setTimeout(function(){{ isScrolling=false; }},200); }},100); }}
             function initWheelScrolling(){{ window.currentTotalPages={page_count_num}; window.pageScrollDragging=false; window.addEventListener('wheel',handleWheel,{{passive:false}}); }}
             if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initWheelScrolling); else initWheelScrolling();
         }})();
@@ -1297,12 +1334,28 @@ def generate_flipbook_html(
         }}, {{ passive: false }});
 
         // Also prevent it on the magazine
-        $('#magazine').on('touchstart', function(e) {{
-            if (e.originalEvent.touches.length === 1 && e.originalEvent.touches[0].clientX < 20) {{
-                e.preventDefault();
+        (function attachMagazineSwipeGuard() {{
+            function bindGuard() {{
+                var jq = window.jQuery || window.$;
+                if (jq && jq('#magazine').length) {{
+                    jq('#magazine').on('touchstart', function(e) {{
+                        var touches = (e.originalEvent && e.originalEvent.touches) || e.touches;
+                        if (touches && touches.length === 1 && touches[0].clientX < 20) {{
+                            e.preventDefault();
+                            return false;
+                        }}
+                    }});
+                    return true;
+                }}
                 return false;
             }}
-        }});
+            if (!bindGuard()) {{
+                var t = setInterval(function() {{
+                    if (bindGuard()) clearInterval(t);
+                }}, 100);
+                setTimeout(function() {{ clearInterval(t); }}, 5000);
+            }}
+        }})();
     </script>
 </body>
 </html>"""
