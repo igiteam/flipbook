@@ -1,0 +1,61 @@
+name: Clear Workflow Runs
+
+on:
+  workflow_dispatch:
+    inputs:
+      workflow_file:
+        description: "Optional workflow filename (e.g. build.yml). Leave blank to delete runs from ALL workflows."
+        required: false
+        default: ""
+      keep_latest:
+        description: "Number of most recent runs to keep per query (0 = delete all)"
+        required: false
+        default: "0"
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  delete-runs:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      CURRENT_RUN_ID: ${{ github.run_id }}
+      TARGET_WORKFLOW: ${{ inputs.workflow_file }}
+      KEEP_LATEST: ${{ inputs.keep_latest }}
+    steps:
+      - name: Delete workflow runs
+        run: |
+          set -euo pipefail
+
+          if ! [[ "$KEEP_LATEST" =~ ^[0-9]+$ ]]; then
+            echo "keep_latest must be a non-negative integer"
+            exit 1
+          fi
+
+          args=(--repo "$REPO" --limit 1000 --json databaseId)
+          if [ -n "$TARGET_WORKFLOW" ]; then
+            args+=(--workflow "$TARGET_WORKFLOW")
+          fi
+
+          deleted=0
+          while true; do
+            mapfile -t ids < <(
+              gh run list "${args[@]}" \
+                --jq "[.[] | select((.databaseId | tostring) != \"$CURRENT_RUN_ID\") | .databaseId][$KEEP_LATEST:] | .[]"
+            )
+
+            if [ "${#ids[@]}" -eq 0 ]; then
+              break
+            fi
+
+            for run_id in "${ids[@]}"; do
+              echo "Deleting run $run_id..."
+              gh run delete "$run_id" --repo "$REPO"
+              deleted=$((deleted + 1))
+            done
+          done
+
+          echo "Finished. Deleted $deleted workflow run(s)."
