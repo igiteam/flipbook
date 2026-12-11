@@ -4,11 +4,12 @@
   "display_title": "Warner Bros 100 Years of Storytelling",
   "source_url": "https://archive.org/download/filmschool_202612/Warner%20Bros%20100%20Years%20of%20Storytelling%20.pdf",
   "format": "pdf",
-  "stage": "rendering",
+  "stage": "packaging",
   "status": "in_progress",
-  "message": "Rendering page 660 of 845",
-  "percent": 58,
-  "current_page": 660,
+  "message": "Packaging flipbook ZIP archive...",
+  "percent": 82,
+  "current_page": 845,
   "total_pages": 845,
-  "updated_at": "2026-12-11T20:52:32.716047+00:00"
+  "updated_at": "2026-12-11T20:52:58.450760+00:00",
+  "raw_dir": "raw_flipbooks/Warner_Bros_100_Years_of_Storytelling"
 }
