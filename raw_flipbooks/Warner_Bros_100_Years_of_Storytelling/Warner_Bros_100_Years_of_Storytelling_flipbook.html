@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0, user-scalable=no'>
+    <meta name='apple-mobile-web-app-capable' content='yes'>
+    <meta name='apple-mobile-web-app-status-bar-style' content='black-translucent'>
+
+    <!-- Favicons -->
+    <link rel='icon' type='image/png' href='https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/flipbookfavs/675e1e72cc8cd5588c246050cb9d2273_fav.png'>
+    <link rel='apple-touch-icon' href='https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/flipbookfavs/675e1e72cc8cd5588c246050cb9d2273_fav.png' sizes='180x180'>
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property='og:title' content='Warner_Bros_100_Years_of_Storytelling - Interactive Flipbook'>
+    <meta property='og:description' content='Interactive flipbook magazine with 845 pages. Read online with realistic page-turning effects.'>
+    <meta property='og:image' content='https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/flipbookfavs/675e1e72cc8cd5588c246050cb9d2273_og.png'>
+    <meta property='og:image:width' content='1200'>
+    <meta property='og:image:height' content='630'>
+    <meta property='og:image:alt' content='Warner_Bros_100_Years_of_Storytelling flipbook cover'>
+    <meta property='og:type' content='website'>
+    <meta property='og:url' content='https://html.macosxjs.com/?https%3A%2F%2Fraw.githubusercontent.com%2Figiteam%2Fflipbook%2Frefs%2Fheads%2Fmain%2Fraw_flipbooks%2FWarner_Bros_100_Years_of_Storytelling%2FWarner_Bros_100_Years_of_Storytelling_flipbook.html'>
+    <meta property='og:site_name' content='PDF to FlipBook'>
+
+    <!-- Twitter Card -->
+    <meta name='twitter:card' content='summary_large_image'>
+    <meta name='twitter:title' content='Warner_Bros_100_Years_of_Storytelling - FlipBook'>
+    <meta name='twitter:description' content='Interactive flipbook magazine with 845 pages'>
+    <meta name='twitter:image' content='https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/flipbookfavs/675e1e72cc8cd5588c246050cb9d2273_og.png'>
+    <meta name='twitter:image:alt' content='Warner_Bros_100_Years_of_Storytelling flipbook preview'>
+
+    <meta property='og:locale' content='en_US'>
+    <title>Warner_Bros_100_Years_of_Storytelling - FlipBook</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #2c3e50;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            padding: 0px;
+            overflow: hidden;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: none;
+        }
+        #magazine {
+            width: 100vw;
+            height: 100vh;
+            background: #fff;
+            overscroll-behavior: none;
+        }
+        #magazine .turn-page {
+            background-size: 100.5% 100.5% !important;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #cbcbcb63;
+        }
+        html {
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overscroll-behavior: none;
+            touch-action: pan-y pinch-zoom;
+        }
+        .turn-page.loading { position: relative; }
+        .turn-page.loading::after {
+            content: '📰';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        @media (hover: none) and (pointer: coarse) {
+            html, body {
+                margin: 0 !important; padding: 0 !important;
+                top: 0 !important; left: 0 !important;
+                position: fixed !important;
+            }
+            body {
+                display: block !important;
+                align-items: flex-start !important;
+                justify-content: flex-start !important;
+            }
+            #magazine {
+                top: 0 !important; left: 0 !important;
+                position: absolute !important;
+                margin: 0 !important;
+            }
+            #pageScrollOverlay {
+                top: 0 !important; bottom: 0 !important;
+                transform: translateX(-50%) !important;
+            }
+        }
+        /* Fix for ALL elements during zoom - not just the magazine */
+        html, body {
+            height: 100% !important;
+            min-height: 100% !important;
+            overflow: hidden !important;
+            position: fixed !important;
+            top: 0 !important; left: 0 !important;
+            right: 0 !important; bottom: 0 !important;
+            width: 100% !important;
+        }
+        #magazine {
+            height: 100% !important;
+            min-height: 100% !important;
+            width: 100% !important;
+            position: absolute !important;
+            top: 0 !important; left: 0 !important;
+        }
+        #magazine.single-mode {
+            height: 100% !important;
+            min-height: 100% !important;
+        }
+        #magazine.single-mode .turn-page {
+            height: 100% !important;
+            min-height: 100% !important;
+            background-size: contain !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+        }
+    </style>
+</head>
+<body>
+    <div id='magazine'></div>
+    <script>
+        var JQUERY_URLS = ["https://cdn.jsdelivr.net/gh/igiteam/flipbook@main/jquery-1.12.4.min.js", "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/jquery-1.12.4.min.js", "jquery-1.12.4.min.js"];
+        var TURN_URLS = ["https://cdn.jsdelivr.net/gh/igiteam/flipbook@main/magazine_turn.js", "https://raw.githubusercontent.com/igiteam/flipbook/refs/heads/main/magazine_turn.js", "magazine_turn.js"];
+
+        function loadScript(src) {
+            return new Promise(function (resolve, reject) {
+                var s = document.createElement('script');
+                s.src = src;
+                s.type = 'text/javascript';
+                s.async = false;
+                s.onload = function () { resolve(s); };
+                s.onerror = function () { s.remove(); reject(new Error('Failed to load: ' + src)); };
+                (document.head || document.documentElement).appendChild(s);
+            });
+        }
+
+        async function loadScriptWithFallback(urls, checkFn) {
+            if (checkFn && checkFn()) return true;
+            for (var i = 0; i < urls.length; i++) {
+                try {
+                    await loadScript(urls[i]);
+                    if (!checkFn || checkFn()) return true;
+                } catch (err) {
+                    console.warn(err.message);
+                }
+            }
+            return Boolean(checkFn && checkFn());
+        }
+    </script>
+    <script>
+        var totalPages = 845;
+        var title = 'Warner_Bros_100_Years_of_Storytelling';
+        var currentPageNumber = 1;
+        var turnInstance = null;
+        var isRebuilding = false;
+        var loadedPages = new Set();
+        var loadingPages = new Set();
+        var preloadQueue = [];
+
+        function getSavedPage() {
+            var k = 'flipbook_last_page_' + title;
+            var saved = localStorage.getItem(k);
+            if (saved && !isNaN(saved) && saved >= 1 && saved <= totalPages) return parseInt(saved);
+            return 1;
+        }
+        function savePage(pageNum) {
+            localStorage.setItem('flipbook_last_page_' + title, pageNum);
+        }
+        function createMagazine() {
+            var magazine = $('#magazine');
+            magazine.empty();
+            for (var i = 1; i <= totalPages; i++) {
+                var pageDiv = $('<div>').addClass('turn-page loading')
+                    .attr('data-page', i).attr('data-loaded', 'false');
+                magazine.append(pageDiv);
+            }
+        }
+        function loadPageImage(pageNum, priority) {
+            return new Promise(function (resolve) {
+                if (loadedPages.has(pageNum) || loadingPages.has(pageNum)) { resolve(); return; }
+                var pageDiv = $('.turn-page[data-page="' + pageNum + '"]');
+                if (!pageDiv.length) { resolve(); return; }
+                if (pageDiv.attr('data-loaded') === 'true') { loadedPages.add(pageNum); resolve(); return; }
+                loadingPages.add(pageNum);
+                var img = new Image();
+                var imgPath = title + '_page_' + pageNum + '.png';
+                img.onload = function () {
+                    pageDiv.css('background-image', 'url(' + imgPath + ')');
+                    pageDiv.removeClass('loading').attr('data-loaded', 'true');
+                    loadedPages.add(pageNum); loadingPages.delete(pageNum);
+                    if (priority) console.log('[Priority] Page ' + pageNum + ' loaded');
+                    resolve();
+                };
+                img.onerror = function () {
+                    pageDiv.css('background-image', 'url(\'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100%25" height="100%25"%3E%3Crect width="100%25" height="100%25" fill="%23333"/%3E%3Ctext x="50%25" y="50%25" text-anchor="middle" fill="%23666" font-size="20"%3EPage ' + pageNum + '%3C/text%3E%3C/svg%3E\')');
+                    pageDiv.removeClass('loading').attr('data-loaded', 'error');
+                    loadingPages.delete(pageNum);
+                    console.warn('Failed to load page ' + pageNum + ': ' + imgPath);
+                    resolve();
+                };
+                img.src = imgPath;
+            });
+        }
+        function preloadNearbyPages(currentPage, displayMode) {
+            var pagesToPreload = displayMode === 'single'
+                ? [currentPage+1,currentPage+2,currentPage+3,currentPage+4,currentPage+5,currentPage-1,currentPage-2]
+                : [currentPage+1,currentPage+2,currentPage+3,currentPage+4,currentPage-1,currentPage-2];
+            var pagesToLoad = pagesToPreload.filter(function (p) {
+                return p >= 1 && p <= totalPages && !loadedPages.has(p) && !loadingPages.has(p);
+            });
+            if (pagesToLoad.length > 0) {
+                if (displayMode === 'single' && currentPage+1 <= totalPages && !loadedPages.has(currentPage+1)) loadPageImage(currentPage+1, true);
+                pagesToLoad.forEach(function (p, i) {
+                    if (p !== currentPage+1) setTimeout(function () {
+                        if (!loadedPages.has(p) && !loadingPages.has(p)) loadPageImage(p);
+                    }, i * 150);
+                });
+            }
+        }
+        function initFlipBook() {
+            if (isRebuilding) return;
+            isRebuilding = true;
+            var isLandscape = window.matchMedia('(orientation: landscape)').matches;
+            var displayMode = isLandscape ? 'double' : 'single';
+            var pageToRestore = currentPageNumber;
+            if (pageToRestore < 1) pageToRestore = 1;
+            if (pageToRestore > totalPages) pageToRestore = totalPages;
+            if (turnInstance) {
+                try { $('#magazine').turn('destroy'); } catch (e) { console.log('Destroy error:', e); }
+            }
+            setTimeout(function () {
+                $('#magazine').turn({
+                    display: displayMode,
+                    acceleration: true,
+                    gradients: !$.isTouch,
+                    elevation: 50,
+                    duration: 400,
+                    page: pageToRestore,
+                    when: {
+                        turning: function (e, page) {
+                            if (page >= 1 && page <= totalPages && !loadedPages.has(page)) loadPageImage(page, true);
+                        },
+                        turned: function (e, page) {
+                            currentPageNumber = page; savePage(page);
+                            var mode = $(this).turn('display');
+                            var visible = $(this).turn('view');
+                            visible.forEach(function (p) { if (p > 0 && p <= totalPages) loadPageImage(p); });
+                            preloadNearbyPages(page, mode);
+                        },
+                        first: function () {
+                            var firstPages = $(this).turn('view');
+                            firstPages.forEach(function (p) { if (p > 0 && p <= totalPages) loadPageImage(p); });
+                            preloadNearbyPages(pageToRestore, $(this).turn('display'));
+                        },
+                        missing: function (e, pages) {
+                            for (var i = 0; i < pages.length; i++) {
+                                if (pages[i] >= 1 && pages[i] <= totalPages) loadPageImage(pages[i], true);
+                            }
+                        }
+                    }
+                });
+                turnInstance = $('#magazine');
+                isRebuilding = false;
+                console.log('Flip book initialized: ' + displayMode + ' mode, page ' + pageToRestore);
+            }, 50);
+        }
+        async function initialPreload() {
+            for (var i = 1; i <= 6; i++) {
+                if (i <= totalPages) await loadPageImage(i, true);
+            }
+            console.log('Initial preload complete');
+        }
+
+        async function bootFlipbook() {
+            currentPageNumber = getSavedPage();
+            await loadScriptWithFallback(JQUERY_URLS, function () { return Boolean(window.jQuery); });
+            if (window.jQuery && !window.$) window.$ = window.jQuery;
+            await loadScriptWithFallback(TURN_URLS, function () {
+                return Boolean(window.jQuery && window.jQuery.fn && typeof window.jQuery.fn.turn === 'function');
+            });
+            if (!window.jQuery || !window.jQuery.fn || typeof window.jQuery.fn.turn !== 'function') {
+                console.warn('Flipbook engine failed to load');
+                return;
+            }
+            createMagazine();
+            await initialPreload();
+            initFlipBook();
+
+            $(window).on('orientationchange', function () {
+                if (turnInstance) {
+                    try {
+                        var currentView = turnInstance.turn('view');
+                        if (currentView && currentView.length) currentPageNumber = currentView[0] || currentPageNumber;
+                    } catch (e) {}
+                }
+                setTimeout(function () {
+                    createMagazine(); loadedPages.clear(); loadingPages.clear(); preloadQueue = [];
+                    initFlipBook(); initialPreload();
+                }, 100);
+            });
+
+            var resizeTimer;
+            $(window).on('resize', function () {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(function () {
+                    if (turnInstance) {
+                        try {
+                            var currentView = turnInstance.turn('view');
+                            if (currentView && currentView.length) currentPageNumber = currentView[0] || currentPageNumber;
+                        } catch (e) {}
+                        var displayMode = window.matchMedia('(orientation: landscape)').matches ? 'double' : 'single';
+                        if (turnInstance.turn('display') !== displayMode) {
+                            setTimeout(function () {
+                                createMagazine(); loadedPages.clear(); loadingPages.clear(); preloadQueue = [];
+                                initFlipBook(); initialPreload();
+                            }, 100);
+                        } else {
+                            try { turnInstance.turn('resize'); } catch (e) {}
+                        }
+                    }
+                }, 200);
+            });
+
+            $(window).bind('keydown', function (e) {
+                if (!turnInstance) return;
+                try {
+                    if (e.keyCode == 37) { turnInstance.turn('previous'); e.preventDefault(); }
+                    else if (e.keyCode == 39) { turnInstance.turn('next'); e.preventDefault(); }
+                } catch (err) {}
+            });
+
+            $('#magazine').on('touchstart', function (e) {
+                if (e.originalEvent.touches.length === 1 && e.originalEvent.touches[0].clientX < 20) {
+                    e.preventDefault(); return false;
+                }
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootFlipbook, { once: true });
+        } else {
+            bootFlipbook();
+        }
+
+        document.body.addEventListener('touchmove', function (e) {
+            if (e.target === document.body || e.target === document.documentElement) e.preventDefault();
+        }, { passive: false });
+
+        document.body.addEventListener('touchend', function () {
+            setTimeout(function () {
+                if (turnInstance) {
+                    try {
+                        var currentView = turnInstance.turn('view');
+                        if (currentView && currentView.length) {
+                            currentPageNumber = currentView[0] || currentPageNumber;
+                            savePage(currentPageNumber);
+                        }
+                    } catch (e) {}
+                }
+            }, 100);
+        });
+    </script>
+
+    <script>
+        (function () {
+            var pageScrollDragging = false;
+            var pageTrackStartY = 0;
+            var pageTrackStartScroll = 0;
+            var currentTotalPages = 845;
+            var hideTimeout = null;
+            var activeTimeout = null;
+            function getSavedPage() {
+                var k = 'flipbook_last_page_' + title;
+                var saved = localStorage.getItem(k);
+                if (saved && !isNaN(saved) && saved >= 1 && saved <= currentTotalPages) return parseInt(saved);
+                return 1;
+            }
+            function savePage(pageNum) {
+                localStorage.setItem('flipbook_last_page_' + title, pageNum);
+            }
+            function createScrollOverlay() {
+                if (document.getElementById('pageScrollOverlay')) return;
+                var overlayHTML = `
+                <div id="pageScrollOverlay" style="position:fixed;left:50%;transform:translateX(-50%);top:0;bottom:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity 0.3s ease;">
+                    <div class="vertical-ribbon-base" style="position:absolute;overflow:hidden;left:50%;transform:translateX(-50%);top:0;bottom:0;font-size:14px;font-weight:bold;color:#fff;--r:0.8em;border-inline:0.5em solid #0000;padding:0.5em 0.2em calc(var(--r) + 0.2em);clip-path:polygon(0 0, 100% 0, 100% 100%, calc(100% - 0.5em) 100%, 50% calc(100% - var(--r)), 0.5em 100%, 0 100%);background:url('https://raw.githubusercontent.com/igiteam/pdftoflipbook/refs/heads/main/ribbon.png') repeat-y center top / 100% auto;width:48px;height:85vh;max-height:85%;display:flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow:2px 2px 8px rgba(0,0,0,0.3);z-index:9998;">
+                        <span style="writing-mode:vertical-rl;text-orientation:mixed;"></span>
+                    </div>
+                    <div id="pageDisplayCenter" style="position:absolute;left:28px;top:calc(50% - 3px);transform:translateY(-50%);font-family:'Georgia','Times New Roman',serif;font-size:12px;font-weight:normal;font-style:italic;color:#fff8e7;background:url('https://raw.githubusercontent.com/igiteam/pdftoflipbook/refs/heads/main/ribbon2.png') no-repeat center / 100% 100%;padding:8px;border-radius:0 4px 4px 0;backdrop-filter:blur(4px);pointer-events:none;white-space:nowrap;z-index:10;box-shadow:2px 2px 8px rgba(0,0,0,0.3);opacity:0;transition:opacity 0.2s ease;letter-spacing:0.5px;">
+                        <span style="font-family:monospace;font-style:normal;font-weight:bold;"></span>${getSavedPage()} / ${currentTotalPages}
+                    </div>
+                    <div id="pageSliderContainer" style="position:relative;width:32px;height:85vh;max-height:85%;background:transparent;touch-action:none;pointer-events:auto;cursor:grab;z-index:9999;">
+                        <div style="position:absolute;top:0;left:0;width:100%;height:88vh;max-height:88%;overflow:hidden;pointer-events:none;">
+                            <div id="pageTrack" style="position:absolute;top:0;left:0;width:100%;transition:none;"></div>
+                        </div>
+                        <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:20px;font-weight:bold;color:#fff;--r:0.5em;border-inline:0.3em solid #0000;padding:0.3em 0.15em calc(var(--r) + 0.15em);clip-path:polygon(0 0,100% 0,100% 100%,calc(100% - 0.3em) calc(100% - var(--r)),50% 100%,0.3em calc(100% - var(--r)),0 100%);width:36px;height:40px;white-space:nowrap;z-index:15;pointer-events:none;display:flex;align-items:center;justify-content:center;">
+                            <span style="writing-mode:vertical-rl;text-orientation:mixed;">📖</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+                document.body.insertAdjacentHTML('beforeend', overlayHTML);
+                updateOverlayPosition();
+            }
+            function updateOverlayPosition() {
+                var overlay = document.getElementById('pageScrollOverlay');
+                if (!overlay) return;
+                var displayMode = window.matchMedia('(orientation: landscape)').matches ? 'double' : 'single';
+                var isIPad = /iPad|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document;
+                if (displayMode === 'single') {
+                    overlay.style.left = isIPad ? '15px' : '0px';
+                    overlay.style.transform = 'translateX(0)';
+                } else {
+                    overlay.style.left = '50%';
+                    overlay.style.transform = 'translateX(-50%)';
+                }
+            }
+            function showOverlay(d){d=d||3000;var o=document.getElementById('pageScrollOverlay');if(o){o.style.opacity='1';if(hideTimeout)clearTimeout(hideTimeout);hideTimeout=setTimeout(function(){if(o&&!pageScrollDragging)o.style.opacity='0';},d);}}
+            function showDisplay(d){d=d||3000;var x=document.getElementById('pageDisplayCenter');if(x){x.style.opacity='1';if(activeTimeout)clearTimeout(activeTimeout);activeTimeout=setTimeout(function(){if(x&&!pageScrollDragging)x.style.opacity='0';},d);}}
+            function updatePageDisplay(p){var d=document.getElementById('pageDisplayCenter');if(d){d.innerHTML='<span style="font-family:monospace;font-style:normal;font-weight:bold;"></span>'+p+'/'+currentTotalPages;savePage(p);showDisplay();}}
+            function createPageNotches(){
+                var track=document.getElementById('pageTrack'),container=document.getElementById('pageSliderContainer');
+                if(!track||!container)return;
+                track.innerHTML='';
+                var notchCount=Math.min(currentTotalPages,51),containerHeight=container.offsetHeight,notchSpacing=containerHeight/(notchCount-1),centerX=container.offsetWidth/2,centerIndex=Math.floor(notchCount/2);
+                for(var i=0;i<notchCount;i++){
+                    var notch=document.createElement('div');notch.style.position='absolute';notch.style.borderRadius='1px';notch.style.pointerEvents='none';
+                    var yPos=i*notchSpacing,off=i-centerIndex;
+                    if(off===0){notch.style.width='22px';notch.style.height='3px';notch.style.left=(centerX-11)+'px';notch.style.backgroundColor='rgba(255,215,0,0.9)';notch.style.boxShadow='0 0 4px rgba(255,215,0,0.5)';}
+                    else if(Math.abs(off)%5===0){notch.style.width='18px';notch.style.height='2px';notch.style.left=(centerX-9)+'px';notch.style.backgroundColor='rgba(255,215,150,0.8)';}
+                    else{notch.style.width='10px';notch.style.height='1.5px';notch.style.left=(centerX-5)+'px';notch.style.backgroundColor='rgba(255,235,200,0.6)';}
+                    notch.style.top=yPos+'px';track.appendChild(notch);
+                }
+                track.style.height=containerHeight+'px';
+            }
+            function setupPageScrolling(){
+                var container=document.getElementById('pageSliderContainer'),track=document.getElementById('pageTrack'),overlay=document.getElementById('pageScrollOverlay');
+                if(!container||!track)return;
+                function getPageFromScroll(s){var h=container.offsetHeight,c=h/2,p=(-s+c)/h,cl=Math.max(0,Math.min(1,p));return Math.floor(cl*(currentTotalPages-1))+1;}
+                function updatePageFromScroll(s){if(!pageScrollDragging)return;var p=getPageFromScroll(s);updatePageDisplay(p);var $m=$('#magazine');if($m&&$m.turn)$m.turn('page',p);}
+                function setTrackPosition(p){if(!track||!container)return;var pr=(p-1)/(currentTotalPages-1),h=container.offsetHeight,c=h/2,y=-(pr*h)+c;track.style.transform='translateY('+y+'px)';}
+                function startDrag(){pageScrollDragging=true;showOverlay(2000);container.style.cursor='grabbing';if(hideTimeout)clearTimeout(hideTimeout);if(activeTimeout)clearTimeout(activeTimeout);}
+                function endDrag(){pageScrollDragging=false;container.style.cursor='grab';var m=(track.style.transform||'').match(/translateY\(([^)]+)/);var s=parseFloat(m?m[1]:0)||0,p=getPageFromScroll(s);setTrackPosition(p);updatePageDisplay(p);if(hideTimeout)clearTimeout(hideTimeout);hideTimeout=setTimeout(function(){var o=document.getElementById('pageScrollOverlay');if(o&&!pageScrollDragging)o.style.opacity='0';},2000);if(activeTimeout)clearTimeout(activeTimeout);activeTimeout=setTimeout(function(){var d=document.getElementById('pageDisplayCenter');if(d&&!pageScrollDragging)d.style.opacity='0';},2000);}
+                container.addEventListener('mousedown',function(e){e.preventDefault();startDrag();pageTrackStartY=e.clientY;var t=track.style.transform;pageTrackStartScroll=t&&t.includes('translateY')?parseFloat(t.match(/translateY\(([^)]+)/)[1]):0;updatePageDisplay(getPageFromScroll(pageTrackStartScroll));});
+                document.addEventListener('mousemove',function(e){if(!pageScrollDragging)return;e.preventDefault();var d=e.clientY-pageTrackStartY,n=pageTrackStartScroll+d;track.style.transform='translateY('+n+'px)';updatePageFromScroll(n);});
+                document.addEventListener('mouseup',function(){if(pageScrollDragging)endDrag();});
+                container.addEventListener('touchstart',function(e){e.preventDefault();startDrag();pageTrackStartY=e.touches[0].clientY;var t=track.style.transform;pageTrackStartScroll=t&&t.includes('translateY')?parseFloat(t.match(/translateY\(([^)]+)/)[1]):0;updatePageDisplay(getPageFromScroll(pageTrackStartScroll));},{passive:false});
+                container.addEventListener('touchmove',function(e){if(!pageScrollDragging)return;e.preventDefault();var d=e.touches[0].clientY-pageTrackStartY,n=pageTrackStartScroll+d;track.style.transform='translateY('+n+'px)';updatePageFromScroll(n);},{passive:false});
+                container.addEventListener('touchend',function(e){if(pageScrollDragging)endDrag();e.preventDefault();});
+                var $m=$('#magazine');if($m&&$m.turn){$m.bind('turned',function(e,page){if(!pageScrollDragging){setTrackPosition(page);updatePageDisplay(page);}});}
+                var savedPage=getSavedPage();
+                setTimeout(function(){createPageNotches();setTrackPosition(savedPage);updatePageDisplay(savedPage);if(overlay)overlay.style.opacity='1';showOverlay(3000);showDisplay(3000);},100);
+                setTimeout(function(){var $m=$('#magazine');if($m&&$m.turn)$m.turn('page',savedPage);},300);
+            }
+            function init(){createScrollOverlay();var a=0;var t=setInterval(function(){a++;var $m=$('#magazine');if(($m&&$m.turn&&typeof $m.turn('page')!=='undefined')||a>40){clearInterval(t);setTimeout(setupPageScrolling,200);}},100);}
+            if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+        })();
+    </script>
+    <script>
+        (function fixiOSHeight() {
+            if(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){
+                function adjustHeight(){var vh=window.visualViewport?window.visualViewport.height:window.innerHeight;var m=document.getElementById('magazine');if(m){m.style.height=vh+'px';m.style.top='0';m.style.position='absolute';}document.body.style.margin='0';document.body.style.padding='0';document.body.style.top='0';document.body.style.position='fixed';document.documentElement.style.margin='0';document.documentElement.style.padding='0';document.documentElement.style.top='0';}
+                adjustHeight();if(window.visualViewport)window.visualViewport.addEventListener('resize',adjustHeight);window.addEventListener('resize',adjustHeight);window.addEventListener('orientationchange',function(){setTimeout(adjustHeight,50);});setTimeout(adjustHeight,100);
+            }
+        })();
+    </script>
+    <script>
+        (function(){
+            var wheelTimeout=null,lastScrollTime=0,isScrolling=false;var scrollThrottle=80;
+            function getPageFromScroll(s){var c=document.getElementById('pageSliderContainer');if(!c)return 1;var h=c.offsetHeight,cy=h/2,p=(-s+cy)/h,cl=Math.max(0,Math.min(1,p));return Math.floor(cl*(845-1))+1;}
+            function setTrackPosition(p){var t=document.getElementById('pageTrack'),c=document.getElementById('pageSliderContainer');if(!t||!c)return;var pr=(p-1)/(845-1),h=c.offsetHeight,cy=h/2,y=-(pr*h)+cy;t.style.transform='translateY('+y+'px)';}
+            function updatePageDisplayWithoutSave(p){var d=document.getElementById('pageDisplayCenter');if(d){d.innerHTML='<span style="font-family:monospace;font-style:normal;font-weight:bold;"></span>'+p+'/'+845;}}
+            function savePageAndUpdateDisplay(p){var d=document.getElementById('pageDisplayCenter');if(d){d.innerHTML='<span style="font-family:monospace;font-style:normal;font-weight:bold;"></span>'+p+'/'+845;localStorage.setItem('flipbook_last_page_'+title,p);}}
+            function handleWheel(e){
+                if(window.pageScrollDragging)return;
+                var c=document.getElementById('pageSliderContainer'),t=document.getElementById('pageTrack');
+                if(!c||!t)return;
+                var now=Date.now();if(now-lastScrollTime<scrollThrottle)return;lastScrollTime=now;e.preventDefault();
+                var o=document.getElementById('pageScrollOverlay'),d=document.getElementById('pageDisplayCenter');
+                if(o)o.style.opacity='1';if(d)d.style.opacity='1';
+                if(window.wheelHideTimeout)clearTimeout(window.wheelHideTimeout);if(window.wheelDisplayTimeout)clearTimeout(window.wheelDisplayTimeout);
+                window.wheelHideTimeout=setTimeout(function(){if(o&&!window.pageScrollDragging&&!isScrolling)o.style.opacity='0';},1500);
+                window.wheelDisplayTimeout=setTimeout(function(){if(d&&!window.pageScrollDragging&&!isScrolling)d.style.opacity='0';},1500);
+                var m=(t.style.transform||'').match(/translateY\(([^)]+)/);var cur=m?parseFloat(m[1])||0:0;var delta=e.deltaY*1.5;var n=cur+delta;
+                var h=c.offsetHeight,cy=h/2,mn=-cy,mx=h-cy;n=Math.max(mn,Math.min(mx,n));t.style.transform='translateY('+n+'px)';
+                var p=getPageFromScroll(n);updatePageDisplayWithoutSave(p);var $m=$('#magazine');if($m&&$m.turn)$m.turn('page',p);
+                if(wheelTimeout)clearTimeout(wheelTimeout);
+                wheelTimeout=setTimeout(function(){isScrolling=true;var m2=(t.style.transform||'').match(/translateY\(([^)]+)/);var fs=m2?parseFloat(m2[1])||0:0,fp=getPageFromScroll(fs);setTrackPosition(fp);savePageAndUpdateDisplay(fp);var $m=$('#magazine');if($m&&$m.turn)$m.turn('page',fp);setTimeout(function(){isScrolling=false;},200);},100);
+            }
+            function initWheelScrolling(){window.currentTotalPages=845;window.pageScrollDragging=false;window.addEventListener('wheel',handleWheel,{passive:false});}
+            if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initWheelScrolling);else initWheelScrolling();
+        })();
+    </script>
+    <script>
+        document.addEventListener('touchstart', function(e) {
+            if (e.touches.length === 1 && e.touches[0].clientX < 20) e.preventDefault();
+        }, { passive: false });
+    </script>
+</body>
+</html>
